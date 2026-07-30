@@ -4,6 +4,7 @@
 #include <SDL3/SDL_init.h>
 
 #include "API/VulkanInstance.h"
+#include "API/VulkanSurface.h"
 #include "Logging/EngineLogger.h"
 #include <SodaEngine/Application.h>
 #include <SodaEngine/Logger.h>
@@ -28,6 +29,8 @@ bool Application::Initialize(std::string appName)
 
   // Initialize Vulkan
   m_VkInstace = std::make_unique<VulkanInstance>();
+  m_VkSurface =
+      std::make_unique<VulkanSurface>(m_Window->Get(), m_VkInstace->Get());
 
   return m_Running;
 }

@@ -78,7 +78,7 @@ bool VulkanInstance::Initialize()
   const char *const *sdlExtensions =
       SDL_Vulkan_GetInstanceExtensions(&sdlExtensionCount);
   std::vector<const char *> requestedExtensions{
-  // Extensions that we need will be added here
+  // Extensions that we personally need will be added here
 #ifdef SD_DEBUG
       VK_EXT_DEBUG_UTILS_EXTENSION_NAME
 #endif
@@ -115,21 +115,25 @@ bool VulkanInstance::Initialize()
       .pfnUserCallback = vkDebugMessengerCallback,
   };
 
-  VkInstanceCreateInfo instanceCreateInfo{
-      .sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,
-      .pNext = &debugMessengerCreateInfo,
-      .pApplicationInfo = &appInfo,
-      .enabledLayerCount = static_cast<uint32_t>(requestedLayers.size()),
-      .ppEnabledLayerNames = requestedLayers.data(),
-      .enabledExtensionCount =
-          static_cast<uint32_t>(requestedExtensions.size()),
-      .ppEnabledExtensionNames = requestedExtensions.data(),
+  VkInstanceCreateInfo instanceCreateInfo
+  {
+    .sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,
+#ifdef SD_DEBUG
+    .pNext = &debugMessengerCreateInfo,
+#elif
+    .pNext = nullptr;
+#endif
+    .pApplicationInfo = &appInfo,
+    .enabledLayerCount = static_cast<uint32_t>(requestedLayers.size()),
+    .ppEnabledLayerNames = requestedLayers.data(),
+    .enabledExtensionCount = static_cast<uint32_t>(requestedExtensions.size()),
+    .ppEnabledExtensionNames = requestedExtensions.data(),
   };
 
   if(vkCreateInstance(&instanceCreateInfo, nullptr, &m_Instance) != VK_SUCCESS)
     return false;
 
-  volkInitialize();
+  volkLoadInstance(m_Instance);
 
   SDE_LOG_INFO("Successfully Created Vulkan Instance");
   return true;
