@@ -8,7 +8,7 @@ project(SodaCan
 ############
 # Settings #
 ############
-set(CMAKE_CXX_STANDARD 26)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
@@ -19,7 +19,6 @@ set(PROJECT_PREFIX SDC)
 set(PROJECT_LOG_NAME SodaCan)
 
 set(SODA_THIRD_PARTY_DIR ${PROJECT_SOURCE_DIR}/../ThirdParty)
-set(SODA_ENGINE_DIR ${PROJECT_SOURCE_DIR}/../SodaEngine)
 
 set(SODA_BINARY_DIR ${PROJECT_SOURCE_DIR}/Binary)
 set(SODA_INSTALL_DIR ${PROJECT_SOURCE_DIR}/Install)
@@ -86,43 +85,36 @@ endif()
 ################################
 # FINDING AND ADDING LIBRARIES #
 ################################
+include(CMake/Dependencies.cmake)
+
 # Finding Libraries (Imported)
-find_library(IMGUI_LIB
-  NAMES imgui
-  PATHS ${SODA_THIRD_PARTY_DIR}/Binary/Libs/${SODA_OUTPUT_FOLDER_SIGNATURE}
-  NO_DEFAULT_PATH
-  REQUIRED
+find_package(SodaEngine CONFIG REQUIRED)
+
+# Adding ImGui
+add_library(imgui STATIC
+  ${imgui_SOURCE_DIR}/imgui.cpp
+  ${imgui_SOURCE_DIR}/imgui_draw.cpp
+  ${imgui_SOURCE_DIR}/imgui_tables.cpp
+  ${imgui_SOURCE_DIR}/imgui_widgets.cpp
+)
+
+target_include_directories(imgui PUBLIC
+  ${imgui_SOURCE_DIR}
+  ${imgui_SOURCE_DIR}/backends
 )
 
 # Adding Libraries (Imported)
 target_link_libraries(${PROJECT_NAME} PRIVATE
-  ${IMGUI_LIB}
+  imgui
+  SodaEngine::SodaEngine
 )
-
-# Separate Case For SodaEngine
-# This was done because I want to be able to
-# Make CMake from the root file or separatly as a single project
-if(TARGET SodaEngine)
-  target_link_libraries(${PROJECT_NAME} PRIVATE SodaEngine)
-else()
-  find_library(SODA_ENGINE_LIB
-    NAMES SodaEngine
-    PATHS ${SODA_ENGINE_DIR}/Binary/Libs/${SODA_OUTPUT_FOLDER_SIGNATURE}
-    NO_DEFAULT_PATH
-    REQUIRED
-  )
-  target_link_libraries(${PROJECT_NAME} PRIVATE ${SODA_ENGINE_LIB})
-endif()
 
 
 ########################
 # ADDING INCLUDE PATHS #
 ########################
 target_include_directories(${PROJECT_NAME} PRIVATE
-  ${SODA_THIRD_PARTY_DIR}/imgui
-
   ${PROJECT_SOURCE_DIR}/Sources
-  ${SODA_ENGINE_DIR}/Include
 )
 
 

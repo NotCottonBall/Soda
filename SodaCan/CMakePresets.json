@@ -14,7 +14,8 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "CMAKE_C_COMPILER": "clang",
-        "CMAKE_CXX_COMPILER": "clang++"
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_PREFIX_PATH": "${sourceDir}/../SodaEngine/Install"
       }
     },
     {
@@ -25,7 +26,8 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
         "CMAKE_C_COMPILER": "clang",
-        "CMAKE_CXX_COMPILER": "clang++"
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_PREFIX_PATH": "${sourceDir}/../SodaEngine/Install"
       }
     },
     {
@@ -34,7 +36,8 @@
       "generator": "Visual Studio 17 2022",
       "binaryDir": "${sourceDir}/Build/MSVC-Debug",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug"
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_PREFIX_PATH": "${sourceDir}/../SodaEngine/Install"
       }
     },
     {
@@ -43,7 +46,8 @@
       "generator": "Visual Studio 17 2022",
       "binaryDir": "${sourceDir}/Build/MSVC-Release",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_PREFIX_PATH": "${sourceDir}/../SodaEngine/Install"
       }
     }
   ],

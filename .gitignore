@@ -5,16 +5,23 @@
 .idea/
 .cache/
 .zed/
+.deps/
 
-## Builds And OUtputs
+## Builds And Outputs
 **/[b/B]uild/
-**/[B/b]in/
-**/[B/b]in-[O/o]bjs/
-**/[L/l]ibs/
+**/[b/B]in/
+**/[b/B]inar[ies/y]/
+**/[b/B]in-[O/o]bjs/
+**/[l/L]ibs/
+**/[i/I]nstall/
 CMakeFiles
 *.dir
 x64
 x32
+
+## Cache Types
+**/[l/L]o[g/gs]/
+**/[l/L]og[d/D]um[p/ps]
 
 # Files
 ## IDEs And Editors

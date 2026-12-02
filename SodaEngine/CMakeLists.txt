@@ -4,6 +4,11 @@ project(SodaEngine
   LANGUAGES CXX
 )
 
+############
+# Includes #
+############
+include(GNUInstallDirs)
+
 ############################
 # Configuring Version File #
 ############################
@@ -15,9 +20,10 @@ configure_file(
 ############
 # Settings #
 ############
-set(CMAKE_CXX_STANDARD 26)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 
 #############
 # Variables #
@@ -71,6 +77,8 @@ include(./CMake/Files.cmake)
 
 # Generating The Library
 add_library(${PROJECT_NAME} STATIC)
+target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_23)
+
 
 # Sources For The Library SodaEngine.
 # All The Sources Will Be Updated In "${CMAKE_SOURCE_DIR}/Files.cmake"
@@ -94,21 +102,22 @@ endif()
 ################################
 # FINDING AND ADDING LIBRARIES #
 ################################
+include(CMake/Dependencies.cmake)
+
 # Finding Libraries (Imported)
-find_library(SDL_LIB
-  NAMES SDL3
-  PATHS ${SODA_THIRD_PARTY_DIR}/Binary/Libs/${SODA_OUTPUT_FOLDER_SIGNATURE}
-  NO_DEFAULT_PATH
-  REQUIRED
-)
+#
+# Finding Libraries (System)
+find_package(Vulkan REQUIRED COMPONENTS volk shaderc_combined)
+
 
 # Adding Libraries (Imported)
 target_link_libraries(${PROJECT_NAME} PRIVATE
-  ${SDL_LIB}
+  SDL3::SDL3
+  glm::glm
 )
-
-# Finding Libraries (System)
-find_package(Vulkan REQUIRED COMPONENTS volk shaderc_combined)
+target_link_libraries(${PROJECT_NAME} PUBLIC
+  spdlog::spdlog
+)
 
 # Adding Libraries (System)
 target_link_libraries(${PROJECT_NAME} PRIVATE
@@ -116,6 +125,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
   Vulkan::Vulkan
   Vulkan::volk
   Vulkan::shaderc_combined
+  GPUOpen::VulkanMemoryAllocator
 )
 
 
@@ -123,17 +133,19 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 # ADDING INCLUDE PATHS #
 ########################
 target_include_directories(${PROJECT_NAME} PRIVATE
-  ${SODA_THIRD_PARTY_DIR}/SDL/include
+  ${SODA_THIRD_PARTY_DIR}/Include/
 
   ${PROJECT_SOURCE_DIR}/Source
   ${CMAKE_BINARY_DIR}/Generated
 )
-
-target_include_directories(${PROJECT_NAME} PUBLIC
-  ${SODA_THIRD_PARTY_DIR}/glm
-  ${SODA_THIRD_PARTY_DIR}/spdlog/include
-
+target_include_directories(${PROJECT_NAME} PRIVATE
   ${PROJECT_SOURCE_DIR}/Include
+)
+
+# For CMake Install
+target_include_directories(${PROJECT_NAME} PUBLIC
+  $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/Include>
+  $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
 
 
@@ -167,6 +179,55 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     ${PROJECT_PREFIX}_PLATFORM_LINUX
   )
 endif()
+
+
+###################################
+# STANDALONE LIBRARY INSTALLATION #
+###################################
+include(CMakePackageConfigHelpers)
+
+# Set default install prefix to existing SODA_INSTALL_PATH
+if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+  set(CMAKE_INSTALL_PREFIX "${SODA_INSTALL_DIR}"
+    CACHE STRING "Install Prefix" FORCE)
+endif()
+
+set(SODA_ENGINE_CMAKEINSTALL_CMAKEDIR
+  "${CMAKE_INSTALL_LIBDIR}/cmake/SodaEngine")
+
+install(TARGETS ${PROJECT_NAME}
+  EXPORT SodaEngineTargets
+  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+)
+install(DIRECTORY ${PROJECT_SOURCE_DIR}/Include/
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+)
+install(FILES ${CMAKE_BINARY_DIR}/Generated/SodaEngine/Version.h
+  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/SodaEngine
+)
+
+install(EXPORT SodaEngineTargets
+  FILE SodaEngineTargets.cmake
+  NAMESPACE SodaEngine::
+  DESTINATION ${SODA_ENGINE_CMAKEINSTALL_CMAKEDIR}
+)
+
+configure_package_config_file(
+  ${PROJECT_SOURCE_DIR}/CMake/SodaEngineConfig.cmake.in
+  ${CMAKE_CURRENT_BINARY_DIR}/SodaEngineConfig.cmake
+  INSTALL_DESTINATION ${SODA_ENGINE_CMAKEINSTALL_CMAKEDIR}
+)
+write_basic_package_version_file(
+  ${CMAKE_CURRENT_BINARY_DIR}/SodaEngineConfigVersion.cmake
+  VERSION ${PROJECT_VERSION}
+  COMPATIBILITY SameMinorVersion
+)
+
+install(FILES
+  ${CMAKE_CURRENT_BINARY_DIR}/SodaEngineConfig.cmake
+  ${CMAKE_CURRENT_BINARY_DIR}/SodaEngineConfigVersion.cmake
+  DESTINATION ${SODA_ENGINE_CMAKEINSTALL_CMAKEDIR}
+)
 
 
 # Some Other Definitions and Settings
