@@ -1,8 +1,9 @@
 #include <SodaEnginePCH.h>
 
-#include <SDL3/SDL_vulkan.h>
 #include <algorithm>
 #include <cstring>
+
+#include <SDL3/SDL_vulkan.h>
 #include <volk.h>
 #include <vulkan/vulkan.h>
 #include <vulkan/vulkan_core.h>
@@ -43,12 +44,24 @@ constexpr std::string VulkanMessageTypeToString(
 VulkanInstance::VulkanInstance()
 {
   SDE_ASSERT_CRITICAL(Initialize(), "Failed To Create Vulkan Instance!");
+  SDE_LOG_INFO("Successfully Created Vulkan Instance!");
 }
 
 VulkanInstance::~VulkanInstance()
 {
   if(m_Instance)
-    vkDestroyInstance(m_Instance, nullptr);
+    SDE_ASSERT(false, "Cannot Destroy VulkanInstance. Resources Weren't "
+                      "Destroyed Correctly!");
+}
+
+void VulkanInstance::Destroy()
+{
+  if(!m_Instance)
+    return;
+
+  vkDestroyInstance(m_Instance, nullptr);
+  m_Instance = nullptr;
+
   volkFinalize();
 }
 
@@ -135,7 +148,6 @@ bool VulkanInstance::Initialize()
 
   volkLoadInstance(m_Instance);
 
-  SDE_LOG_INFO("Successfully Created Vulkan Instance");
   return true;
 }
 

@@ -26,6 +26,8 @@ public:
   VulkanSurface(SDL_Window *window, VkInstance vkInstance);
   ~VulkanSurface();
 
+  void Destroy();
+
   VkSurfaceKHR Get() { return m_Surface; }
 };
 } // namespace SodaEngine

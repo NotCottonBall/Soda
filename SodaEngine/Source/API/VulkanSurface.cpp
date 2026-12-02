@@ -17,11 +17,24 @@ VulkanSurface::VulkanSurface(SDL_Window *window, VkInstance vkInstance)
     : m_Window(window), m_VkInstance(vkInstance)
 {
   SDE_ASSERT_CRITICAL(Initialize(), "Failed To Create Surface!");
+  SDE_LOG_INFO("Successfully Created A VulkanSurface!");
 }
 
 VulkanSurface::~VulkanSurface()
 {
+  if(m_Surface)
+    SDE_ASSERT(
+        false,
+        "Cannot Destroy VulkanSurface. Resources Weren't Destroyed Correctly!");
+}
+
+void VulkanSurface::Destroy()
+{
+  if(m_Surface)
+    return;
+
   SDL_Vulkan_DestroySurface(m_VkInstance, m_Surface, nullptr);
+  m_Surface = nullptr;
 }
 
 bool VulkanSurface::Initialize()
@@ -32,8 +45,6 @@ bool VulkanSurface::Initialize()
                      SDL_GetError());
     return false;
   }
-  else
-    SDE_LOG_INFO("Successfully Created SDL Vulkan Surface");
 
   return true;
 }

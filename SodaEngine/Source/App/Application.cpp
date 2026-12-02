@@ -1,17 +1,24 @@
 #include <SodaEnginePCH.h>
 
+#include <memory>
+
+#include "Logging/SDEAssert.h"
 #include "SDL3/SDL_events.h"
 #include <SDL3/SDL_init.h>
 
-#include "API/VulkanInstance.h"
-#include "API/VulkanSurface.h"
+#include "App/VulkanApp.h"
 #include "Logging/EngineLogger.h"
+
 #include <SodaEngine/Application.h>
 #include <SodaEngine/Logger.h>
 
 namespace SodaEngine
 {
-Application::Application() = default;
+Application::Application()
+{
+  m_Window = nullptr;
+  m_VulkanApp = nullptr;
+};
 Application::~Application() = default;
 
 bool Application::Initialize(std::string appName)
@@ -25,14 +32,20 @@ bool Application::Initialize(std::string appName)
   SDE_LOG_INFO("Initializing Application...");
 
   // Init Window
-  m_Window = std::make_unique<Window>(1240, 720, appName);
+  if(m_Window = std::make_unique<Window>(1240, 720, appName); !m_Window)
+  {
+    SDE_ASSERT_CRITICAL(false, "Failed To Create Window For Soda!");
+    return false;
+  }
 
   // Initialize Vulkan
-  m_VkInstace = std::make_unique<VulkanInstance>();
-  m_VkSurface =
-      std::make_unique<VulkanSurface>(m_Window->Get(), m_VkInstace->Get());
+  if(m_VulkanApp = std::make_unique<VulkanApp>(m_Window); !m_VulkanApp)
+  {
+    SDE_ASSERT_CRITICAL(false, "Failed To Initialize VulkanApp!");
+    return false;
+  }
 
-  return m_Running;
+  return true;
 }
 
 void Application::Run()

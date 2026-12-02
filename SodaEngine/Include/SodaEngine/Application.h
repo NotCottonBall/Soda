@@ -11,18 +11,14 @@
 namespace SodaEngine
 {
 // Forward Declarations
-class VulkanInstance;
-class VulkanSurface;
+class VulkanApp;
 
 class Application
 {
 private:
   bool m_Running = false;
   std::unique_ptr<Window> m_Window;
-
-  // Vulkan Stuff
-  std::unique_ptr<VulkanInstance> m_VkInstace;
-  std::unique_ptr<VulkanSurface> m_VkSurface;
+  std::unique_ptr<VulkanApp> m_VulkanApp;
 
 public:
   Application();

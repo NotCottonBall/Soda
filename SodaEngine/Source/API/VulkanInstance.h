@@ -21,6 +21,8 @@ public:
   VulkanInstance();
   ~VulkanInstance();
 
+  void Destroy();
+
   VkInstance Get() { return m_Instance; }
 };
 } // namespace SodaEngine
