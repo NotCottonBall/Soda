@@ -1,13 +1,13 @@
-#include <SodaEnginePCH.h>
+#include <SodaEnginePCH.hpp>
 
 #include <vector>
 
 #include <volk.h>
 #include <vulkan/vulkan_core.h>
 
-#include "Logging/EngineLogger.h"
-#include "Logging/SDEAssert.h"
-#include "VulkanQueue.h"
+#include "Logging/EngineLogger.hpp"
+#include "Logging/SDEAssert.hpp"
+#include "VulkanQueue.hpp"
 
 namespace SodaEngine
 {

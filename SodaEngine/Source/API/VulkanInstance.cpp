@@ -1,4 +1,4 @@
-#include <SodaEnginePCH.h>
+#include <SodaEnginePCH.hpp>
 
 #include <algorithm>
 #include <cstring>
@@ -8,9 +8,10 @@
 #include <vulkan/vulkan.h>
 #include <vulkan/vulkan_core.h>
 
-#include "API/VulkanInstance.h"
-#include "Logging/EngineLogger.h"
-#include "Logging/SDEAssert.h"
+#include "API/VulkanInstance.hpp"
+#include "Logging/EngineLogger.hpp"
+#include "Logging/SDEAssert.hpp"
+
 #include "SodaEngine/Version.h"
 
 namespace SodaEngine

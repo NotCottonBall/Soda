@@ -1,16 +1,16 @@
-#include <SodaEnginePCH.h>
+#include <SodaEnginePCH.hpp>
 
 #include <memory>
 
-#include "Logging/SDEAssert.h"
 #include "SDL3/SDL_events.h"
 #include <SDL3/SDL_init.h>
 
-#include "App/VulkanApp.h"
-#include "Logging/EngineLogger.h"
+#include "App/VulkanApp.hpp"
+#include "Logging/EngineLogger.hpp"
+#include "Logging/SDEAssert.hpp"
 
-#include <SodaEngine/Application.h>
-#include <SodaEngine/Logger.h>
+#include <SodaEngine/Application.hpp>
+#include <SodaEngine/Logger.hpp>
 
 namespace SodaEngine
 {

@@ -4,6 +4,6 @@ CompileFlags:
 # No Intellisense For PCH
 # As There Are A Lof Includes That Won't Be Used In That File
 If:
-  PathMatch: .*/Source/.*PCH\.h
+  PathMatch: Source/.*PCH\.hpp
 Diagnostics:
   UnusedIncludes: None

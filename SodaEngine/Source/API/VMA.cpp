@@ -1,4 +1,4 @@
-#include <SodaEnginePCH.h>
+#include <SodaEnginePCH.hpp>
 
 #include <volk.h>
 #include <vulkan/vulkan_core.h>
@@ -8,9 +8,9 @@
 #define VMA_IMPLEMENTATION
 #include <vk_mem_alloc.h>
 
-#include "Logging/EngineLogger.h"
-#include "Logging/SDEAssert.h"
-#include "VMA.h"
+#include "Logging/EngineLogger.hpp"
+#include "Logging/SDEAssert.hpp"
+#include "VMA.hpp"
 
 namespace SodaEngine
 {

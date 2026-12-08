@@ -6,7 +6,7 @@
 // This is because there are some objects in this class which are present in
 // headers that we don't want to give any public access to.
 // Instead, we forward declare.
-#include <SodaEngine/Window.h>
+#include "Window.hpp"
 
 namespace SodaEngine
 {

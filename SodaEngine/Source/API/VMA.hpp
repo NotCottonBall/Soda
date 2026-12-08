@@ -2,9 +2,9 @@
 
 #include <memory>
 
-#include "API/VulkanInstance.h"
-#include "API/VulkanLogicalDevice.h"
-#include "API/VulkanPhysicalDevice.h"
+#include "API/VulkanInstance.hpp"
+#include "API/VulkanLogicalDevice.hpp"
+#include "API/VulkanPhysicalDevice.hpp"
 
 struct VmaAllocator_T;
 typedef VmaAllocator_T *VmaAllocator;

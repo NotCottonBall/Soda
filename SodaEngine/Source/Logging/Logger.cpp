@@ -1,12 +1,13 @@
-#include <SodaEnginePCH.h>
+#include <SodaEnginePCH.hpp>
 
 #include <spdlog/logger.h>
 #include <spdlog/sinks/basic_file_sink.h>
 #include <spdlog/sinks/stdout_color_sinks.h>
 #include <spdlog/spdlog.h>
 
-#include "EngineLogger.h"
-#include <SodaEngine/Logger.h>
+#include "EngineLogger.hpp"
+
+#include <SodaEngine/Logger.hpp>
 
 namespace SodaEngine
 {

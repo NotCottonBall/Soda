@@ -1,4 +1,4 @@
-#include <SodaEnginePCH.h>
+#include <SodaEnginePCH.hpp>
 
 #include <cstdint>
 #include <string>
@@ -7,10 +7,10 @@
 
 #include <vk_format_helper.h>
 
-#include "App/VulkanApp.h"
-#include "Logging/EngineLogger.h"
-#include "Logging/SDEAssert.h"
-#include "VulkanPhysicalDevice.h"
+#include "App/VulkanApp.hpp"
+#include "Logging/EngineLogger.hpp"
+#include "Logging/SDEAssert.hpp"
+#include "VulkanPhysicalDevice.hpp"
 
 namespace SodaEngine
 {

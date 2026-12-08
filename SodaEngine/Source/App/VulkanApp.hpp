@@ -2,16 +2,16 @@
 
 #include <memory>
 
-#include "API/VMA.h"
-#include "API/VulkanInstance.h"
-#include "API/VulkanLogicalDevice.h"
-#include "API/VulkanPhysicalDevice.h"
-#include "API/VulkanQueue.h"
-#include "API/VulkanSurface.h"
-#include "API/VulkanSwapchain.h"
+#include "API/VMA.hpp"
+#include "API/VulkanInstance.hpp"
+#include "API/VulkanLogicalDevice.hpp"
+#include "API/VulkanPhysicalDevice.hpp"
+#include "API/VulkanQueue.hpp"
+#include "API/VulkanSurface.hpp"
+#include "API/VulkanSwapchain.hpp"
 
-#include <SodaEngine/Shader.h>
-#include <SodaEngine/Window.h>
+#include <SodaEngine/Shader.hpp>
+#include <SodaEngine/Window.hpp>
 
 namespace SodaEngine
 {

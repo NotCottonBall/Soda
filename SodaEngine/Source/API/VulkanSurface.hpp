@@ -1,6 +1,6 @@
 #pragma once
 
-#include "API/VulkanInstance.h"
+#include "API/VulkanInstance.hpp"
 
 struct VkSurfaceKHR_T;
 typedef VkSurfaceKHR_T *VkSurfaceKHR;

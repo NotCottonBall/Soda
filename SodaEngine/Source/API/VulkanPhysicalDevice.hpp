@@ -2,8 +2,8 @@
 
 #include <memory>
 
-#include "API/VulkanInstance.h"
-#include "API/VulkanSurface.h"
+#include "API/VulkanInstance.hpp"
+#include "API/VulkanSurface.hpp"
 
 struct VkPhysicalDevice_T;
 typedef VkPhysicalDevice_T *VkPhysicalDevice;

@@ -1,4 +1,4 @@
-#include <SodaEngine/Application.h>
+#include <SodaEngine/Application.hpp>
 
 class Game : public SodaEngine::Application
 {

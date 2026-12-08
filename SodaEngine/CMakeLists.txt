@@ -161,7 +161,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 ##############
 # ADDING PCH #
 ##############
-set(PCH_HEADER "${PROJECT_SOURCE_DIR}/Source/SodaEnginePCH.h")
+set(PCH_HEADER "${PROJECT_SOURCE_DIR}/Source/SodaEnginePCH.hpp")
 target_precompile_headers(${PROJECT_NAME} PRIVATE ${PCH_HEADER})
 
 

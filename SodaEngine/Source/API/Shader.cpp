@@ -1,4 +1,4 @@
-#include <SodaEnginePCH.h>
+#include <SodaEnginePCH.hpp>
 
 #include <volk.h>
 #include <vulkan/vulkan_core.h>
@@ -8,11 +8,11 @@
 #include <shaderc/shaderc.hpp>
 #include <shaderc/status.h>
 
-#include "App/VulkanApp.h"
-#include "Logging/EngineLogger.h"
-#include "Logging/SDEAssert.h"
-#include "SodaEngine/Application.h"
-#include <SodaEngine/Shader.h>
+#include "App/VulkanApp.hpp"
+#include "Logging/EngineLogger.hpp"
+#include "Logging/SDEAssert.hpp"
+#include "SodaEngine/Application.hpp"
+#include <SodaEngine/Shader.hpp>
 
 namespace SodaEngine
 {

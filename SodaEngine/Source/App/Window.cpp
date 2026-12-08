@@ -1,13 +1,14 @@
-#include <SodaEnginePCH.h>
+#include <SodaEnginePCH.hpp>
 
 #include "SDL3/SDL_error.h"
 #include "SDL3/SDL_init.h"
 #include "SDL3/SDL_video.h"
 #include <SDL3/SDL.h>
 
-#include "Logging/EngineLogger.h"
-#include "Logging/SDEAssert.h"
-#include <SodaEngine/Window.h>
+#include "Logging/EngineLogger.hpp"
+#include "Logging/SDEAssert.hpp"
+
+#include <SodaEngine/Window.hpp>
 
 namespace SodaEngine
 {

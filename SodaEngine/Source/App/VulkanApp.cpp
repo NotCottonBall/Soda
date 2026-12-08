@@ -1,19 +1,19 @@
-#include <SodaEnginePCH.h>
+#include <SodaEnginePCH.hpp>
 
 #include <memory>
 #include <volk.h>
 #include <vulkan/vulkan_core.h>
 
-#include "API/VulkanLogicalDevice.h"
-#include "API/VulkanPhysicalDevice.h"
-#include "API/VulkanQueue.h"
-#include "API/VulkanSwapchain.h"
-#include "Logging/EngineLogger.h"
-#include "Logging/SDEAssert.h"
-#include "VulkanApp.h"
+#include "API/VulkanLogicalDevice.hpp"
+#include "API/VulkanPhysicalDevice.hpp"
+#include "API/VulkanQueue.hpp"
+#include "API/VulkanSwapchain.hpp"
+#include "Logging/EngineLogger.hpp"
+#include "Logging/SDEAssert.hpp"
+#include "VulkanApp.hpp"
 
-#include <SodaEngine/Shader.h>
-#include <SodaEngine/Window.h>
+#include <SodaEngine/Shader.hpp>
+#include <SodaEngine/Window.hpp>
 
 namespace SodaEngine
 {

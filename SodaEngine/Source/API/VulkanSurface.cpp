@@ -1,4 +1,4 @@
-#include <SodaEnginePCH.h>
+#include <SodaEnginePCH.hpp>
 
 #include "SDL3/SDL_error.h"
 #include "SDL3/SDL_video.h"
@@ -6,10 +6,10 @@
 #include <SDL3/SDL_surface.h>
 #include <vulkan/vulkan_core.h>
 
-#include "API/VulkanInstance.h"
-#include "API/VulkanSurface.h"
-#include "Logging/EngineLogger.h"
-#include "Logging/SDEAssert.h"
+#include "API/VulkanInstance.hpp"
+#include "API/VulkanSurface.hpp"
+#include "Logging/EngineLogger.hpp"
+#include "Logging/SDEAssert.hpp"
 
 namespace SodaEngine
 {

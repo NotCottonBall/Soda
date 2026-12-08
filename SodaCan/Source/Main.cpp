@@ -1,5 +1,6 @@
-#include "Game/Game.h"
-#include "SodaEngine/Logger.h"
+#include "Game/Game.hpp"
+
+#include <SodaEngine/Logger.hpp>
 
 int main(int argc, char *argv[])
 {

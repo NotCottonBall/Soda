@@ -2,8 +2,8 @@
 
 #include <memory>
 
-#include "API/VulkanPhysicalDevice.h"
-#include "API/VulkanQueue.h"
+#include "API/VulkanPhysicalDevice.hpp"
+#include "API/VulkanQueue.hpp"
 
 struct VkDevice_T;
 typedef VkDevice_T *VkDevice;

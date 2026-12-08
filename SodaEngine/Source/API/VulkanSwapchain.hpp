@@ -4,10 +4,10 @@
 #include <memory>
 #include <vector>
 
-#include "API/VMA.h"
-#include "API/VulkanLogicalDevice.h"
-#include "API/VulkanPhysicalDevice.h"
-#include "API/VulkanSurface.h"
+#include "API/VMA.hpp"
+#include "API/VulkanLogicalDevice.hpp"
+#include "API/VulkanPhysicalDevice.hpp"
+#include "API/VulkanSurface.hpp"
 
 struct VkSwapchainKHR_T;
 typedef VkSwapchainKHR_T *VkSwapchainKHR;

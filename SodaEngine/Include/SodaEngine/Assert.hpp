@@ -1,6 +1,6 @@
 #pragma once
 
-#include <SodaEngine/Logger.h>
+#include "Logger.hpp"
 
 #define SD_ASSERT(x, ...)                                                      \
   do                                                                           \

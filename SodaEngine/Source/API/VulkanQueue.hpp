@@ -4,8 +4,8 @@
 #include <memory>
 #include <unordered_map>
 
-#include "API/VulkanPhysicalDevice.h"
-#include "API/VulkanSurface.h"
+#include "API/VulkanPhysicalDevice.hpp"
+#include "API/VulkanSurface.hpp"
 
 struct VkDeviceQueueCreateInfo;
 struct VkQueue_T;

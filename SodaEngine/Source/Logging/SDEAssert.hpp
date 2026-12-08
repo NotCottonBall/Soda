@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Logging/EngineLogger.h>
+#include "Logging/EngineLogger.hpp"
 
 #ifdef SD_DEBUG
 #define SDE_ASSERT(x, ...)                                                     \
