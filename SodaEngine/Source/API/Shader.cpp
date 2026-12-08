@@ -76,7 +76,7 @@ bool Shader::CreateShader()
   options.SetTargetEnvironment(shaderc_target_env_vulkan,
                                shaderc_env_version_vulkan_1_4);
   options.SetTargetSpirv(shaderc_spirv_version_1_6);
-#ifdef F_DEBUG
+#ifdef SD_DEBUG
   options.SetOptimizationLevel(shaderc_optimization_level_zero);
 #else
   options.SetOptimizationLevel(shaderc_optimization_level_performance);
