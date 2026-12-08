@@ -30,7 +30,7 @@ VulkanSurface::~VulkanSurface()
 
 void VulkanSurface::Destroy()
 {
-  if(m_Surface)
+  if(!m_Surface)
     return;
 
   SDL_Vulkan_DestroySurface(m_VkInstance, m_Surface, nullptr);

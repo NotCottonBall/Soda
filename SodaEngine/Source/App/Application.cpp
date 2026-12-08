@@ -79,6 +79,9 @@ void Application::Run()
 void Application::Quit()
 {
   SDE_LOG_INFO("Quiting Application");
+
+  m_VulkanApp->Destroy();
+
   SDL_Quit();
 }
 

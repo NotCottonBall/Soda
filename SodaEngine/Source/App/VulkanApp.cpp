@@ -28,6 +28,8 @@ VulkanApp::VulkanApp(const std::unique_ptr<Window> &window)
 
 void VulkanApp::Destroy()
 {
+  SDE_LOG_INFO("Destroying VulkanApp Resources...");
+
   if(m_Swapchain)
   {
     m_Swapchain->DestroySwapchain(m_PhysicalDevice, m_LogicalDevice, m_Surface,
