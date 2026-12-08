@@ -10,16 +10,16 @@
 #include "API/VulkanSurface.hpp"
 
 struct VkSwapchainKHR_T;
-typedef VkSwapchainKHR_T *VkSwapchainKHR;
+typedef VkSwapchainKHR_T* VkSwapchainKHR;
 struct VkImage_T;
-typedef VkImage_T *VkImage;
+typedef VkImage_T* VkImage;
 struct VkImageView_T;
-typedef VkImageView_T *VkImageView;
+typedef VkImageView_T* VkImageView;
 struct VkSemaphore_T;
-typedef VkSemaphore_T *VkSemaphore;
+typedef VkSemaphore_T* VkSemaphore;
 
 struct VmaAllocation_T;
-typedef VmaAllocation_T *VmaAllocation;
+typedef VmaAllocation_T* VmaAllocation;
 
 namespace SodaEngine
 {
@@ -40,24 +40,24 @@ private:
 
 private:
   bool CreateSawpchain(
-      const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-      const std::unique_ptr<VulkanLogicalDevice> &logicalDevice,
-      const std::unique_ptr<VulkanSurface> &surface,
-      const std::unique_ptr<VMA> &vma);
+      const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+      const std::unique_ptr<VulkanLogicalDevice>& logicalDevice,
+      const std::unique_ptr<VulkanSurface>& surface,
+      const std::unique_ptr<VMA>& vma);
 
 public:
   VulkanSwapchain(uint32_t width, uint32_t height,
-                  const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-                  const std::unique_ptr<VulkanLogicalDevice> &logicalDevice,
-                  const std::unique_ptr<VulkanSurface> &surface,
-                  const std::unique_ptr<VMA> &vma);
+                  const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+                  const std::unique_ptr<VulkanLogicalDevice>& logicalDevice,
+                  const std::unique_ptr<VulkanSurface>& surface,
+                  const std::unique_ptr<VMA>& vma);
   ~VulkanSwapchain();
 
   void DestroySwapchain(
-      const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-      const std::unique_ptr<VulkanLogicalDevice> &logicalDevice,
-      const std::unique_ptr<VulkanSurface> &surface,
-      const std::unique_ptr<VMA> &vma);
+      const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+      const std::unique_ptr<VulkanLogicalDevice>& logicalDevice,
+      const std::unique_ptr<VulkanSurface>& surface,
+      const std::unique_ptr<VMA>& vma);
 
   // Getters
   VkSwapchainKHR Get() { return m_Swapchain; }

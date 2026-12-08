@@ -20,7 +20,7 @@ namespace SodaEngine
 int VulkanApp::m_SwapchainImageFormat = VK_FORMAT_B8G8R8A8_SRGB;
 int VulkanApp::m_DepthBufferImageFormat = VK_FORMAT_D32_SFLOAT;
 
-VulkanApp::VulkanApp(const std::unique_ptr<Window> &window)
+VulkanApp::VulkanApp(const std::unique_ptr<Window>& window)
 {
   SDE_ASSERT_CRITICAL(Initialize(window), "Failed To Initialize VulkanApp!");
   SDE_LOG_INFO("Successfully Initialized Vulkan App!");
@@ -64,7 +64,7 @@ void VulkanApp::Destroy()
   m_PhysicalDevice.reset();
 }
 
-bool VulkanApp::Initialize(const std::unique_ptr<Window> &window)
+bool VulkanApp::Initialize(const std::unique_ptr<Window>& window)
 {
   if(m_Instance = std::make_unique<VulkanInstance>(); !m_Instance)
   {
@@ -139,7 +139,7 @@ bool VulkanApp::Initialize(const std::unique_ptr<Window> &window)
 }
 
 // Getters
-const Shader *VulkanApp::GetShaderOfType(ShaderType type)
+const Shader* VulkanApp::GetShaderOfType(ShaderType type)
 {
   if(m_Shaders.empty())
   {
@@ -147,7 +147,7 @@ const Shader *VulkanApp::GetShaderOfType(ShaderType type)
     return nullptr;
   }
 
-  for(const auto &s : m_Shaders)
+  for(const auto& s : m_Shaders)
   {
     if(s->GetType() == type)
       return s.get();

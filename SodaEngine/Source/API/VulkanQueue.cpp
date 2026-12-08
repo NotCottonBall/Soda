@@ -11,8 +11,8 @@
 
 namespace SodaEngine
 {
-VulkanQueue::VulkanQueue(const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-                         const std::unique_ptr<VulkanSurface> &vkSurface)
+VulkanQueue::VulkanQueue(const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+                         const std::unique_ptr<VulkanSurface>& vkSurface)
 {
   SDE_ASSERT_CRITICAL(FindQueueFamily(phyDevice, vkSurface),
                       "Failed To Initialize Vulkan Queue Families!");
@@ -22,14 +22,14 @@ VulkanQueue::VulkanQueue(const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
 VulkanQueue::~VulkanQueue() {}
 
 bool VulkanQueue::FindQueueFamily(
-    const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-    const std::unique_ptr<VulkanSurface> &vkSurface)
+    const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+    const std::unique_ptr<VulkanSurface>& vkSurface)
 {
   uint32_t queueFamilyCount = 0;
   vkGetPhysicalDeviceQueueFamilyProperties2(phyDevice->Get(), &queueFamilyCount,
                                             nullptr);
   std::vector<VkQueueFamilyProperties2> queueFamProperties(queueFamilyCount);
-  for(auto &i : queueFamProperties)
+  for(auto& i : queueFamProperties)
   {
     i.sType = VK_STRUCTURE_TYPE_QUEUE_FAMILY_PROPERTIES_2;
   }
@@ -49,7 +49,7 @@ bool VulkanQueue::FindQueueFamily(
     vkGetPhysicalDeviceSurfaceSupportKHR(phyDevice->Get(), i, vkSurface->Get(),
                                          &queueFamPresentSupport);
 
-    const auto &queueFamProp = queueFamProperties[i];
+    const auto& queueFamProp = queueFamProperties[i];
     if(queueFamProp.queueFamilyProperties.queueFlags & VK_QUEUE_GRAPHICS_BIT &&
        queueFamPresentSupport)
     {
@@ -61,7 +61,7 @@ bool VulkanQueue::FindQueueFamily(
 }
 
 VkDeviceQueueCreateInfo VulkanQueue::CreateQueue(
-    uint32_t queueFamIndex, const std::vector<float> &queuePriorities)
+    uint32_t queueFamIndex, const std::vector<float>& queuePriorities)
 {
   VkDeviceQueueCreateInfo queueCreateInfo{
       .sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO,

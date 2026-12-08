@@ -20,7 +20,7 @@ namespace SodaEngine
 VKAPI_ATTR VkBool32 VKAPI_CALL vkDebugMessengerCallback(
     VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
     VkDebugUtilsMessageTypeFlagsEXT messageType,
-    const VkDebugUtilsMessengerCallbackDataEXT *callbackData, void *userData);
+    const VkDebugUtilsMessengerCallbackDataEXT* callbackData, void* userData);
 
 // Mechs
 constexpr std::string VulkanMessageTypeToString(
@@ -89,9 +89,9 @@ bool VulkanInstance::Initialize()
 
   // Gettings Required Extensions
   uint32_t sdlExtensionCount = 0;
-  const char *const *sdlExtensions =
+  const char* const* sdlExtensions =
       SDL_Vulkan_GetInstanceExtensions(&sdlExtensionCount);
-  std::vector<const char *> requestedExtensions{
+  std::vector<const char*> requestedExtensions{
   // Extensions that we personally need will be added here
 #ifdef SD_DEBUG
       VK_EXT_DEBUG_UTILS_EXTENSION_NAME
@@ -106,7 +106,7 @@ bool VulkanInstance::Initialize()
   SDE_LOG_TRACE("Requested Extensions Are Supported And Are Added");
 
   // Vulkan Layers That We Would Need
-  std::vector<const char *> requestedLayers{
+  std::vector<const char*> requestedLayers{
 #ifdef SD_DEBUG
       "VK_LAYER_KHRONOS_validation"
 #endif
@@ -154,7 +154,7 @@ bool VulkanInstance::Initialize()
 
 // Mechanics
 bool VulkanInstance::CheckExtensionSupport(
-    std::vector<const char *> &extensionsRequested)
+    std::vector<const char*>& extensionsRequested)
 {
   uint32_t extensionsCount = 0;
   vkEnumerateInstanceExtensionProperties(nullptr, &extensionsCount, nullptr);
@@ -170,21 +170,21 @@ bool VulkanInstance::CheckExtensionSupport(
   }
 
   SDE_LOG_TRACE("Available Extensions: ");
-  for(const VkExtensionProperties &ext : supportedExtensions)
+  for(const VkExtensionProperties& ext : supportedExtensions)
     SDE_LOG_TRACE("\t{}", ext.extensionName);
 
   SDE_LOG_TRACE("Requested Extensions: ");
-  for(const char *name : extensionsRequested)
+  for(const char* name : extensionsRequested)
     SDE_LOG_TRACE("\t{}", name);
 
   SDE_LOG_TRACE(
       "Checking Requested Extensions With The Available Extensions...");
 
-  std::vector<const char *> missingExt;
-  for(const char *req : extensionsRequested)
+  std::vector<const char*> missingExt;
+  for(const char* req : extensionsRequested)
   {
     if(!(std::any_of(supportedExtensions.begin(), supportedExtensions.end(),
-                     [&](const VkExtensionProperties &ext) {
+                     [&](const VkExtensionProperties& ext) {
                        return std::strcmp(req, ext.extensionName) == 0;
                      })))
     {
@@ -195,7 +195,7 @@ bool VulkanInstance::CheckExtensionSupport(
   if(!missingExt.empty())
   {
     SDE_LOG_CRITICAL("Below Requested Layers Are Not Supported Or Installed: ");
-    for(const char *c : missingExt)
+    for(const char* c : missingExt)
       SDE_LOG_CRITICAL("\t{}", c);
     return false;
   }
@@ -204,7 +204,7 @@ bool VulkanInstance::CheckExtensionSupport(
 }
 
 bool VulkanInstance::CheckLayerSupport(
-    std::vector<const char *> &layersRequested)
+    std::vector<const char*>& layersRequested)
 {
   uint32_t layerCount = 0;
   vkEnumerateInstanceLayerProperties(&layerCount, nullptr);
@@ -218,20 +218,20 @@ bool VulkanInstance::CheckLayerSupport(
   }
 
   SDE_LOG_TRACE("Available Layers: ");
-  for(const VkLayerProperties &layer : supportedLayers)
+  for(const VkLayerProperties& layer : supportedLayers)
     SDE_LOG_TRACE("\t{}", layer.layerName);
 
   SDE_LOG_TRACE("Requested Layers: ");
-  for(const char *lName : layersRequested)
+  for(const char* lName : layersRequested)
     SDE_LOG_TRACE("\t{}", lName);
 
   SDE_LOG_TRACE("Checking Requested Layers With The Available Layers...");
 
-  std::vector<const char *> missingLayers;
-  for(const char *req : layersRequested)
+  std::vector<const char*> missingLayers;
+  for(const char* req : layersRequested)
   {
     if(!(std::any_of(supportedLayers.begin(), supportedLayers.end(),
-                     [&](const VkLayerProperties &layer) {
+                     [&](const VkLayerProperties& layer) {
                        return std::strcmp(req, layer.layerName) == 0;
                      })))
     {
@@ -242,7 +242,7 @@ bool VulkanInstance::CheckLayerSupport(
   if(!missingLayers.empty())
   {
     SDE_LOG_CRITICAL("Below Requested Layers Are Not Supported Or Installed: ");
-    for(const char *c : missingLayers)
+    for(const char* c : missingLayers)
       SDE_LOG_CRITICAL("\t{}", c);
     return false;
   }
@@ -254,7 +254,7 @@ bool VulkanInstance::CheckLayerSupport(
 VKAPI_ATTR VkBool32 VKAPI_CALL vkDebugMessengerCallback(
     VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
     VkDebugUtilsMessageTypeFlagsEXT messageType,
-    const VkDebugUtilsMessengerCallbackDataEXT *callbackData, void *userData)
+    const VkDebugUtilsMessengerCallbackDataEXT* callbackData, void* userData)
 {
   std::string messagePrefix =
       "[Vulkan] " + VulkanMessageTypeToString(messageType);

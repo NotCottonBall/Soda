@@ -14,7 +14,7 @@
 
 namespace SodaEngine
 {
-Application *Application::m_Application = nullptr;
+Application* Application::m_Application = nullptr;
 
 Application::Application()
 {
@@ -86,5 +86,5 @@ void Application::Quit()
 }
 
 // Getters
-VulkanApp &Application::GetVulkanApp() { return *m_VulkanApp; }
+VulkanApp& Application::GetVulkanApp() { return *m_VulkanApp; }
 } // namespace SodaEngine

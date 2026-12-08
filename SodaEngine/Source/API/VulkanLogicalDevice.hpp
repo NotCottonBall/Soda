@@ -6,21 +6,21 @@
 #include "API/VulkanQueue.hpp"
 
 struct VkDevice_T;
-typedef VkDevice_T *VkDevice;
+typedef VkDevice_T* VkDevice;
 
 namespace SodaEngine
 {
 class VulkanLogicalDevice
 {
 private:
-  bool CreateDevice(const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-                    const std::unique_ptr<VulkanQueue> &vkQueue);
+  bool CreateDevice(const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+                    const std::unique_ptr<VulkanQueue>& vkQueue);
 
   VkDevice m_Device;
 
 public:
-  VulkanLogicalDevice(const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-                      const std::unique_ptr<VulkanQueue> &vkQueue);
+  VulkanLogicalDevice(const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+                      const std::unique_ptr<VulkanQueue>& vkQueue);
   ~VulkanLogicalDevice();
 
   void Destroy();

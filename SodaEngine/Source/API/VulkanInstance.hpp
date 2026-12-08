@@ -1,7 +1,7 @@
 #pragma once
 
 struct VkInstance_T;
-typedef VkInstance_T *VkInstance;
+typedef VkInstance_T* VkInstance;
 
 namespace SodaEngine
 {
@@ -14,8 +14,8 @@ private:
   // Functions
 private:
   bool Initialize();
-  bool CheckExtensionSupport(std::vector<const char *> &extensionsRequested);
-  bool CheckLayerSupport(std::vector<const char *> &layersRequested);
+  bool CheckExtensionSupport(std::vector<const char*>& extensionsRequested);
+  bool CheckLayerSupport(std::vector<const char*>& layersRequested);
 
 public:
   VulkanInstance();

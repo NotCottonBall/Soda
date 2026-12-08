@@ -14,9 +14,9 @@
 
 namespace SodaEngine
 {
-VMA::VMA(const std::unique_ptr<VulkanInstance> &vkInstance,
-         const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-         const std::unique_ptr<VulkanLogicalDevice> &logicalDevice)
+VMA::VMA(const std::unique_ptr<VulkanInstance>& vkInstance,
+         const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+         const std::unique_ptr<VulkanLogicalDevice>& logicalDevice)
 {
   SDE_ASSERT_CRITICAL(Initialize(vkInstance, phyDevice, logicalDevice),
                       "Failed To Initalize VMA!");
@@ -41,9 +41,9 @@ void VMA::Destroy()
   m_VmaAllocator = nullptr;
 }
 
-bool VMA::Initialize(const std::unique_ptr<VulkanInstance> &vkInstance,
-                     const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-                     const std::unique_ptr<VulkanLogicalDevice> &logicalDevice)
+bool VMA::Initialize(const std::unique_ptr<VulkanInstance>& vkInstance,
+                     const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+                     const std::unique_ptr<VulkanLogicalDevice>& logicalDevice)
 {
   VmaVulkanFunctions vulkanFunctions{};
   VmaAllocatorCreateInfo vmaAllocCreateInfo{

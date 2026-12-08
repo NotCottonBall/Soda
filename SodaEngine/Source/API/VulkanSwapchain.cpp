@@ -18,10 +18,10 @@ namespace SodaEngine
 {
 VulkanSwapchain::VulkanSwapchain(
     uint32_t width, uint32_t height,
-    const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-    const std::unique_ptr<VulkanLogicalDevice> &logicalDevice,
-    const std::unique_ptr<VulkanSurface> &surface,
-    const std::unique_ptr<VMA> &vma)
+    const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+    const std::unique_ptr<VulkanLogicalDevice>& logicalDevice,
+    const std::unique_ptr<VulkanSurface>& surface,
+    const std::unique_ptr<VMA>& vma)
     : m_Width(width), m_Height(height)
 {
   SDE_ASSERT_CRITICAL(CreateSawpchain(phyDevice, logicalDevice, surface, vma),
@@ -38,16 +38,16 @@ VulkanSwapchain::~VulkanSwapchain()
 }
 
 void VulkanSwapchain::DestroySwapchain(
-    const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-    const std::unique_ptr<VulkanLogicalDevice> &logicalDevice,
-    const std::unique_ptr<VulkanSurface> &surface,
-    const std::unique_ptr<VMA> &vma)
+    const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+    const std::unique_ptr<VulkanLogicalDevice>& logicalDevice,
+    const std::unique_ptr<VulkanSurface>& surface,
+    const std::unique_ptr<VMA>& vma)
 {
-  for(const auto &scImgViews : m_SwapchainImageViews)
+  for(const auto& scImgViews : m_SwapchainImageViews)
     vkDestroyImageView(logicalDevice->Get(), scImgViews, nullptr);
   m_SwapchainImageViews.clear();
 
-  for(const auto &semaphore : m_RenderCompleteSemaphore)
+  for(const auto& semaphore : m_RenderCompleteSemaphore)
     vkDestroySemaphore(logicalDevice->Get(), semaphore, nullptr);
   m_RenderCompleteSemaphore.clear();
 
@@ -67,10 +67,10 @@ void VulkanSwapchain::DestroySwapchain(
 }
 
 bool VulkanSwapchain::CreateSawpchain(
-    const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-    const std::unique_ptr<VulkanLogicalDevice> &logicalDevice,
-    const std::unique_ptr<VulkanSurface> &surface,
-    const std::unique_ptr<VMA> &vma)
+    const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+    const std::unique_ptr<VulkanLogicalDevice>& logicalDevice,
+    const std::unique_ptr<VulkanSurface>& surface,
+    const std::unique_ptr<VMA>& vma)
 {
   VkSurfaceCapabilitiesKHR surfaceCapabilities{};
   if(vkGetPhysicalDeviceSurfaceCapabilitiesKHR(

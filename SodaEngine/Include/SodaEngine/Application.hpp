@@ -16,7 +16,7 @@ class VulkanApp;
 class Application
 {
 private:
-  static Application *m_Application;
+  static Application* m_Application;
 
   bool m_Running = false;
   std::unique_ptr<Window> m_Window;
@@ -32,9 +32,9 @@ public:
 
   // Getters
   // static
-  inline static Application &Get() { return *m_Application; }
+  inline static Application& Get() { return *m_Application; }
 
   // not static
-  VulkanApp &GetVulkanApp();
+  VulkanApp& GetVulkanApp();
 };
 } // namespace SodaEngine

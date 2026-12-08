@@ -11,8 +11,8 @@
 namespace SodaEngine
 {
 VulkanLogicalDevice::VulkanLogicalDevice(
-    const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-    const std::unique_ptr<VulkanQueue> &vkQueue)
+    const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+    const std::unique_ptr<VulkanQueue>& vkQueue)
 {
   SDE_ASSERT_CRITICAL(CreateDevice(phyDevice, vkQueue),
                       "Failed To Create VkDevice");
@@ -35,8 +35,8 @@ void VulkanLogicalDevice::Destroy()
 }
 
 bool VulkanLogicalDevice::CreateDevice(
-    const std::unique_ptr<VulkanPhysicalDevice> &phyDevice,
-    const std::unique_ptr<VulkanQueue> &vkQueue)
+    const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
+    const std::unique_ptr<VulkanQueue>& vkQueue)
 {
   VkPhysicalDeviceVulkan14Features supportedFeatures14{
       .sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_4_FEATURES,
@@ -90,7 +90,7 @@ bool VulkanLogicalDevice::CreateDevice(
       vkQueue->GetQueues().at(QueueFamilyType::Graphics).FamilyIndex,
       queuePriorities);
 
-  const std::vector<const char *> deviceExtensions{
+  const std::vector<const char*> deviceExtensions{
       VK_KHR_SWAPCHAIN_EXTENSION_NAME,
   };
 

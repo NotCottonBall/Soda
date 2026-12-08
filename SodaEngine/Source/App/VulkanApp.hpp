@@ -34,10 +34,10 @@ private:
   static int m_DepthBufferImageFormat;
 
 private:
-  bool Initialize(const std::unique_ptr<Window> &window);
+  bool Initialize(const std::unique_ptr<Window>& window);
 
 public:
-  VulkanApp(const std::unique_ptr<Window> &window);
+  VulkanApp(const std::unique_ptr<Window>& window);
   ~VulkanApp() = default;
 
   void Destroy();
@@ -48,7 +48,7 @@ public:
   static int GetDepthBufferImageFormat() { return m_DepthBufferImageFormat; }
 
   // Non Static
-  VulkanLogicalDevice *GetLogicalDevice() { return m_LogicalDevice.get(); }
-  const Shader *GetShaderOfType(ShaderType type);
+  VulkanLogicalDevice* GetLogicalDevice() { return m_LogicalDevice.get(); }
+  const Shader* GetShaderOfType(ShaderType type);
 };
 } // namespace SodaEngine

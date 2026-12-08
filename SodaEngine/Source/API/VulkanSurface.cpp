@@ -13,7 +13,7 @@
 
 namespace SodaEngine
 {
-VulkanSurface::VulkanSurface(SDL_Window *window, VkInstance vkInstance)
+VulkanSurface::VulkanSurface(SDL_Window* window, VkInstance vkInstance)
     : m_Window(window), m_VkInstance(vkInstance)
 {
   SDE_ASSERT_CRITICAL(Initialize(), "Failed To Create Surface!");

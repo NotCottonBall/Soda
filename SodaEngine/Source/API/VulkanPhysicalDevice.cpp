@@ -15,8 +15,8 @@
 namespace SodaEngine
 {
 VulkanPhysicalDevice::VulkanPhysicalDevice(
-    const std::unique_ptr<VulkanInstance> &instance,
-    const std::unique_ptr<VulkanSurface> &surface)
+    const std::unique_ptr<VulkanInstance>& instance,
+    const std::unique_ptr<VulkanSurface>& surface)
 {
   SDE_ASSERT_CRITICAL(Initialize(instance, surface),
                       "Could Not Find Physical Device!");
@@ -26,8 +26,8 @@ VulkanPhysicalDevice::VulkanPhysicalDevice(
 VulkanPhysicalDevice::~VulkanPhysicalDevice() = default;
 
 bool VulkanPhysicalDevice::Initialize(
-    const std::unique_ptr<VulkanInstance> &instance,
-    const std::unique_ptr<VulkanSurface> &surface)
+    const std::unique_ptr<VulkanInstance>& instance,
+    const std::unique_ptr<VulkanSurface>& surface)
 {
   uint32_t phyDevicesCount = 0;
   vkEnumeratePhysicalDevices(instance->Get(), &phyDevicesCount, nullptr);
@@ -42,7 +42,7 @@ bool VulkanPhysicalDevice::Initialize(
   }
 
   m_PhysicalDevice = physicalDevices[0];
-  for(auto &device : physicalDevices)
+  for(auto& device : physicalDevices)
   {
     VkPhysicalDeviceProperties properties{};
     vkGetPhysicalDeviceProperties(device, &properties);
@@ -69,14 +69,14 @@ bool VulkanPhysicalDevice::Initialize(
   }
 
   SDE_LOG_TRACE("Available Formats: ");
-  for(const auto &format : availableSurfaceFormats)
+  for(const auto& format : availableSurfaceFormats)
     SDE_LOG_TRACE("\t {}", std::string(string_VkFormat(format.format)));
   SDE_LOG_TRACE("Requested Format For VulkanSwapchain: {}",
                 std::string(string_VkFormat(static_cast<VkFormat>(
                     VulkanApp::GetSpwanchainImageFormat()))));
 
   bool formatFound = false;
-  for(const auto &format : availableSurfaceFormats)
+  for(const auto& format : availableSurfaceFormats)
   {
     if(format.format ==
        static_cast<VkFormat>(VulkanApp::GetSpwanchainImageFormat()))

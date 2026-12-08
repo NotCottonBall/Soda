@@ -10,7 +10,7 @@
 
 namespace Flat
 {
-PipelineLayout::PipelineLayout(const std::unique_ptr<VKLogicalDevice> &device,
+PipelineLayout::PipelineLayout(const std::unique_ptr<VKLogicalDevice>& device,
                                uint32_t layoutCount,
                                uint32_t pushConstantRangeCount)
     : LayoutCount(layoutCount), PushConstantRnageCount(pushConstantRangeCount)

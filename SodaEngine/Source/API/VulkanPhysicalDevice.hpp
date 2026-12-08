@@ -6,7 +6,7 @@
 #include "API/VulkanSurface.hpp"
 
 struct VkPhysicalDevice_T;
-typedef VkPhysicalDevice_T *VkPhysicalDevice;
+typedef VkPhysicalDevice_T* VkPhysicalDevice;
 
 namespace SodaEngine
 {
@@ -16,12 +16,12 @@ private:
   VkPhysicalDevice m_PhysicalDevice;
 
 private:
-  bool Initialize(const std::unique_ptr<VulkanInstance> &instance,
-                  const std::unique_ptr<VulkanSurface> &surface);
+  bool Initialize(const std::unique_ptr<VulkanInstance>& instance,
+                  const std::unique_ptr<VulkanSurface>& surface);
 
 public:
-  VulkanPhysicalDevice(const std::unique_ptr<VulkanInstance> &instance,
-                       const std::unique_ptr<VulkanSurface> &surface);
+  VulkanPhysicalDevice(const std::unique_ptr<VulkanInstance>& instance,
+                       const std::unique_ptr<VulkanSurface>& surface);
   ~VulkanPhysicalDevice();
 
   // Getters

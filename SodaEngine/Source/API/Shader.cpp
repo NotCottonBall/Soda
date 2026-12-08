@@ -35,7 +35,7 @@ shaderc_shader_kind SodaShaderTypeToShaderc(ShaderType type)
       false, "Failed To Convert Soda ShaderType To shaderc_shader_kind");
 }
 
-Shader::Shader(ShaderType type, const std::string &path)
+Shader::Shader(ShaderType type, const std::string& path)
     : m_Type(type), m_Filepath(path)
 {
   SDE_ASSERT_CRITICAL(CreateShader(), "Failed To Create Shader At Path: {}",
