@@ -7,7 +7,7 @@
   {                                                                            \
     if(!(x))                                                                   \
     {                                                                          \
-      SD_LOG_CRITICAL(__VA_ARGS__);                                            \
+      SD_LOG_CRITICAL("[Assert] " __VA_ARGS__);                                \
       std::abort();                                                            \
     }                                                                          \
   } while(0)

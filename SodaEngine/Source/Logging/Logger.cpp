@@ -39,7 +39,7 @@ void SDELogger::Initialize()
   // Logger Design
   m_Logger->set_level(spdlog::level::trace);
 
-  m_Logger->set_pattern("%^[%D %T] [%n] [%l] %v%$");
+  m_Logger->set_pattern("%^[%D %T] [%n] [%l] [%s:%# %!] %v%$");
 
   m_Logger->info("Initialized Soda Engine Logger...");
 }
@@ -68,7 +68,7 @@ void SDLogger::Initialize(std::string name)
   // Logger Design
   m_Logger->set_level(spdlog::level::trace);
 
-  m_Logger->set_pattern("%^[%D %T] [%n] [%l] %v%$");
+  m_Logger->set_pattern("%^[%D %T] [%n] [%l] [%s:%# %!] %v%$");
 
   m_Logger->info("Initialized Soda Client Logger...");
 }

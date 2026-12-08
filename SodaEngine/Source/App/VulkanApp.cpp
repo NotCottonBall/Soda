@@ -123,17 +123,17 @@ bool VulkanApp::Initialize(const std::unique_ptr<Window>& window)
 
   // Creating Shaders
   // Remove These Comments Only After You Write Shader Code...
-  //   m_Shaders.push_back(std::make_unique<Shader>(
-  //       ShaderType::Vertex, "Assets/Shaders/Default.vert.glsl"));
-  //   SDE_ASSERT_CRITICAL(GetShaderOfType(ShaderType::Vertex),
-  //                       "Failed To Create Shader At Path: {}",
-  //                       "Assets/Shaders/Default.vert.glsl");
-  //
-  //   m_Shaders.push_back(std::make_unique<Shader>(
-  //       ShaderType::Fragment, "Assets/Shaders/Default.frag.glsl"));
-  //   SDE_ASSERT_CRITICAL(GetShaderOfType(ShaderType::Fragment),
-  //                       "Failed To Create Shader At Path: {}",
-  //                       "Assets/Shaders/Default.frag.glsl");
+  // m_Shaders.push_back(std::make_unique<Shader>(
+  //     ShaderType::Vertex, "Assets/Shaders/Default.vert.glsl"));
+  // SDE_ASSERT_CRITICAL(GetShaderOfType(ShaderType::Vertex),
+  //                     "Failed To Create Shader At Path: {}",
+  //                     "Assets/Shaders/Default.vert.glsl");
+
+  // m_Shaders.push_back(std::make_unique<Shader>(
+  //     ShaderType::Fragment, "Assets/Shaders/Default.frag.glsl"));
+  // SDE_ASSERT_CRITICAL(GetShaderOfType(ShaderType::Fragment),
+  //                     "Failed To Create Shader At Path: {}",
+  //                     "Assets/Shaders/Default.frag.glsl");
 
   return true;
 }

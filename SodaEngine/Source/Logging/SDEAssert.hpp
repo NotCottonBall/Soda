@@ -8,7 +8,7 @@
   {                                                                            \
     if(!(x))                                                                   \
     {                                                                          \
-      SDE_LOG_CRITICAL("[Assert] {}", ##__VA_ARGS__);                          \
+      SDE_LOG_CRITICAL("[Assert] " __VA_ARGS__);                               \
       std::abort();                                                            \
     }                                                                          \
   } while(0)
@@ -19,7 +19,7 @@
   {                                                                            \
     if(!(x))                                                                   \
     {                                                                          \
-      SDE_LOG_CRITICAL("[Assert] {}", ##__VA_ARGS__);                          \
+      SDE_LOG_CRITICAL("[Assert] " __VA_ARGS__);                               \
     }                                                                          \
   } while(0)
 
@@ -29,7 +29,7 @@
   {                                                                            \
     if(!(x))                                                                   \
     {                                                                          \
-      SDE_LOG_CRITICAL("[Assert] {}", ##__VA_ARGS__);                          \
+      SDE_LOG_CRITICAL("[Assert] " __VA_ARGS__);                               \
     }                                                                          \
   } while(0)
 
@@ -42,7 +42,7 @@
   {                                                                            \
     if(!(x))                                                                   \
     {                                                                          \
-      SDE_LOG_CRITICAL("[Assert] {}", ##__VA_ARGS__);                          \
+      SDE_LOG_CRITICAL("[Assert] " __VA_ARGS__);                               \
       std::abort();                                                            \
     }                                                                          \
   } while(0)

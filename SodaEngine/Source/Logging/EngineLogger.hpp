@@ -25,9 +25,16 @@ public:
   ::SodaEngine::SDELogger::GetLogger()->info(__VA_ARGS__)
 #define SDE_LOG_DEBUG(...)                                                     \
   ::SodaEngine::SDELogger::GetLogger()->debug(__VA_ARGS__)
+
 #define SDE_LOG_WARNING(...)                                                   \
-  ::SodaEngine::SDELogger::GetLogger()->warn(__VA_ARGS__)
+  ::SodaEngine::SDELogger::GetLogger()->log(                                   \
+      spdlog::source_loc{__FILE__, __LINE__, SPDLOG_FUNCTION},                 \
+      spdlog::level::warn, __VA_ARGS__)
 #define SDE_LOG_ERROR(...)                                                     \
-  ::SodaEngine::SDELogger::GetLogger()->error(__VA_ARGS__)
+  ::SodaEngine::SDELogger::GetLogger()->log(                                   \
+      spdlog::source_loc{__FILE__, __LINE__, SPDLOG_FUNCTION},                 \
+      spdlog::level::err, __VA_ARGS__)
 #define SDE_LOG_CRITICAL(...)                                                  \
-  ::SodaEngine::SDELogger::GetLogger()->critical(__VA_ARGS__)
+  ::SodaEngine::SDELogger::GetLogger()->log(                                   \
+      spdlog::source_loc{__FILE__, __LINE__, SPDLOG_FUNCTION},                 \
+      spdlog::level::critical, __VA_ARGS__)

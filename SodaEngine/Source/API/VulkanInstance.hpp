@@ -1,5 +1,7 @@
 #pragma once
 
+#include <vector>
+
 struct VkInstance_T;
 typedef VkInstance_T* VkInstance;
 
