@@ -14,12 +14,20 @@
 
 namespace SodaEngine
 {
+Application *Application::m_Application = nullptr;
+
 Application::Application()
 {
+  SDE_ASSERT_CRITICAL(
+      !m_Application,
+      "An Instance Of Application Exists. You Are Trying To Create More Than 1 "
+      "Application Instance!");
+  m_Application = this;
+
   m_Window = nullptr;
   m_VulkanApp = nullptr;
 };
-Application::~Application() = default;
+Application::~Application() {};
 
 bool Application::Initialize(std::string appName)
 {
@@ -73,4 +81,7 @@ void Application::Quit()
   SDE_LOG_INFO("Quiting Application");
   SDL_Quit();
 }
+
+// Getters
+VulkanApp &Application::GetVulkanApp() { return *m_VulkanApp; }
 } // namespace SodaEngine

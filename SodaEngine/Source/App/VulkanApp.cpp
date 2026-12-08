@@ -1,7 +1,6 @@
 #include <SodaEnginePCH.h>
 
 #include <memory>
-
 #include <volk.h>
 #include <vulkan/vulkan_core.h>
 
@@ -11,8 +10,10 @@
 #include "API/VulkanSwapchain.h"
 #include "Logging/EngineLogger.h"
 #include "Logging/SDEAssert.h"
-#include "SodaEngine/Window.h"
 #include "VulkanApp.h"
+
+#include <SodaEngine/Shader.h>
+#include <SodaEngine/Window.h>
 
 namespace SodaEngine
 {
@@ -118,6 +119,38 @@ bool VulkanApp::Initialize(const std::unique_ptr<Window> &window)
     return false;
   }
 
+  // Creating Shaders
+  // Remove These Comments Only After You Write Shader Code...
+  //   m_Shaders.push_back(std::make_unique<Shader>(
+  //       ShaderType::Vertex, "Assets/Shaders/Default.vert.glsl"));
+  //   SDE_ASSERT_CRITICAL(GetShaderOfType(ShaderType::Vertex),
+  //                       "Failed To Create Shader At Path: {}",
+  //                       "Assets/Shaders/Default.vert.glsl");
+  //
+  //   m_Shaders.push_back(std::make_unique<Shader>(
+  //       ShaderType::Fragment, "Assets/Shaders/Default.frag.glsl"));
+  //   SDE_ASSERT_CRITICAL(GetShaderOfType(ShaderType::Fragment),
+  //                       "Failed To Create Shader At Path: {}",
+  //                       "Assets/Shaders/Default.frag.glsl");
+
   return true;
+}
+
+// Getters
+const Shader *VulkanApp::GetShaderOfType(ShaderType type)
+{
+  if(m_Shaders.empty())
+  {
+    SDE_LOG_ERROR("No Shaders Are Found Created Inside This Application.");
+    return nullptr;
+  }
+
+  for(const auto &s : m_Shaders)
+  {
+    if(s->GetType() == type)
+      return s.get();
+  }
+
+  return nullptr;
 }
 } // namespace SodaEngine

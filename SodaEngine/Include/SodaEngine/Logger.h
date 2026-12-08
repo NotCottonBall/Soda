@@ -3,8 +3,6 @@
 
 #include <spdlog/spdlog.h>
 
-#include <SodaEngine/Assert.h>
-
 namespace SodaEngine
 {
 class SDLogger

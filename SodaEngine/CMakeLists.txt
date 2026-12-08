@@ -108,7 +108,18 @@ include(CMake/Dependencies.cmake)
 #
 # Finding Libraries (System)
 find_package(Vulkan REQUIRED COMPONENTS volk shaderc_combined)
-
+# Some Linux systems needs this
+if(UNIX AND NOT APPLE)
+  set(SODA_SHADERC_EXTRA_LIBS)
+  foreach(SODA_SHADERC_DEP glslang SPIRV-Tools SPIRV-Tools-opt)
+    find_library(SODA_SHADERC_${SODA_SHADERC_DEP}_LIBRARY
+      NAMES ${SODA_SHADERC_DEP})
+    if(SODA_SHADERC_${SODA_SHADERC_DEP}_LIBRARY)
+      list(APPEND SODA_SHADERC_EXTRA_LIBS
+        ${SODA_SHADERC_${SODA_SHADERC_DEP}_LIBRARY})
+    endif()
+  endforeach()
+endif()
 
 # Adding Libraries (Imported)
 target_link_libraries(${PROJECT_NAME} PRIVATE
@@ -125,6 +136,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
   Vulkan::Vulkan
   Vulkan::volk
   Vulkan::shaderc_combined
+  ${SODA_SHADERC_EXTRA_LIBS}
   GPUOpen::VulkanMemoryAllocator
 )
 
@@ -137,9 +149,6 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 
   ${PROJECT_SOURCE_DIR}/Source
   ${CMAKE_BINARY_DIR}/Generated
-)
-target_include_directories(${PROJECT_NAME} PRIVATE
-  ${PROJECT_SOURCE_DIR}/Include
 )
 
 # For CMake Install

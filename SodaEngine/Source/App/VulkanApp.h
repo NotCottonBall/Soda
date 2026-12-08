@@ -9,10 +9,14 @@
 #include "API/VulkanQueue.h"
 #include "API/VulkanSurface.h"
 #include "API/VulkanSwapchain.h"
-#include "SodaEngine/Window.h"
+
+#include <SodaEngine/Shader.h>
+#include <SodaEngine/Window.h>
 
 namespace SodaEngine
 {
+#define TOTAL_NUMBER_OF_VULKAN_PIPELINE_SHADERS 6
+
 class VulkanApp
 {
 private:
@@ -25,6 +29,7 @@ private:
 
   std::unique_ptr<VMA> m_VMA = nullptr;
 
+  std::vector<std::unique_ptr<Shader>> m_Shaders;
   static int m_SwapchainImageFormat;
   static int m_DepthBufferImageFormat;
 
@@ -38,9 +43,12 @@ public:
   void Destroy();
 
   // Getters
-
   // Static
   static int GetSpwanchainImageFormat() { return m_SwapchainImageFormat; }
   static int GetDepthBufferImageFormat() { return m_DepthBufferImageFormat; }
+
+  // Non Static
+  VulkanLogicalDevice *GetLogicalDevice() { return m_LogicalDevice.get(); }
+  const Shader *GetShaderOfType(ShaderType type);
 };
 } // namespace SodaEngine

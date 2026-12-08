@@ -17,6 +17,8 @@ public:
 };
 } // namespace SodaEngine
 
+// @TODO: Add File, Function, Line to Warning, Error, Critical Logs
+// Do That To Soda Client Logger as well
 #define SDE_LOG_TRACE(...)                                                     \
   ::SodaEngine::SDELogger::GetLogger()->trace(__VA_ARGS__)
 #define SDE_LOG_INFO(...)                                                      \

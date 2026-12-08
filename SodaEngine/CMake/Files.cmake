@@ -1,5 +1,6 @@
 # Sources
 set(SODA_ENGINE_SOURCES
+  Source/API/Shader.cpp
   Source/API/VMA.cpp
   Source/API/VulkanInstance.cpp
   Source/API/VulkanLogicalDevice.cpp
