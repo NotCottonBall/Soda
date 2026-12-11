@@ -16,15 +16,11 @@
 
 namespace SodaEngine
 {
-VulkanSwapchain::VulkanSwapchain(
-    uint32_t width, uint32_t height,
-    const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
-    const std::unique_ptr<VulkanLogicalDevice>& logicalDevice,
-    const std::unique_ptr<VulkanSurface>& surface,
-    const std::unique_ptr<VMA>& vma)
+VulkanSwapchain::VulkanSwapchain(uint32_t width, uint32_t height,
+                                 VulkanAppResources& vulkanAppResources)
     : m_Width(width), m_Height(height)
 {
-  SDE_ASSERT_CRITICAL(CreateSawpchain(phyDevice, logicalDevice, surface, vma),
+  SDE_ASSERT_CRITICAL(CreateSawpchain(vulkanAppResources),
                       "Failed To Create VulkanSwapchain!");
   SDE_LOG_INFO("Successfully Created VulkanSwapchain!");
 }
@@ -37,44 +33,41 @@ VulkanSwapchain::~VulkanSwapchain()
                       "Destroyed Correctly!");
 }
 
-void VulkanSwapchain::DestroySwapchain(
-    const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
-    const std::unique_ptr<VulkanLogicalDevice>& logicalDevice,
-    const std::unique_ptr<VulkanSurface>& surface,
-    const std::unique_ptr<VMA>& vma)
+void VulkanSwapchain::DestroySwapchain(VulkanAppResources& vulkanAppResources)
 {
   for(const auto& scImgViews : m_SwapchainImageViews)
-    vkDestroyImageView(logicalDevice->Get(), scImgViews, nullptr);
+    vkDestroyImageView(vulkanAppResources.LogicalDevice->Get(), scImgViews,
+                       nullptr);
   m_SwapchainImageViews.clear();
 
   for(const auto& semaphore : m_RenderCompleteSemaphore)
-    vkDestroySemaphore(logicalDevice->Get(), semaphore, nullptr);
+    vkDestroySemaphore(vulkanAppResources.LogicalDevice->Get(), semaphore,
+                       nullptr);
   m_RenderCompleteSemaphore.clear();
 
   if(m_Swapchain)
   {
-    vkDestroySwapchainKHR(logicalDevice->Get(), m_Swapchain, nullptr);
+    vkDestroySwapchainKHR(vulkanAppResources.LogicalDevice->Get(), m_Swapchain,
+                          nullptr);
     m_Swapchain = nullptr;
   }
 
   if(m_DepthBufferImageView)
   {
-    vkDestroyImageView(logicalDevice->Get(), m_DepthBufferImageView, nullptr);
-    vmaDestroyImage(vma->Get(), m_DepthBufferImage,
+    vkDestroyImageView(vulkanAppResources.LogicalDevice->Get(),
+                       m_DepthBufferImageView, nullptr);
+    vmaDestroyImage(vulkanAppResources.VMA->Get(), m_DepthBufferImage,
                     m_DepthBufferImageAllocation);
     m_DepthBufferImageView = nullptr;
   }
 }
 
-bool VulkanSwapchain::CreateSawpchain(
-    const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
-    const std::unique_ptr<VulkanLogicalDevice>& logicalDevice,
-    const std::unique_ptr<VulkanSurface>& surface,
-    const std::unique_ptr<VMA>& vma)
+bool VulkanSwapchain::CreateSawpchain(VulkanAppResources& vulkanAppResources)
 {
   VkSurfaceCapabilitiesKHR surfaceCapabilities{};
   if(vkGetPhysicalDeviceSurfaceCapabilitiesKHR(
-         phyDevice->Get(), surface->Get(), &surfaceCapabilities) != VK_SUCCESS)
+         vulkanAppResources.PhysicalDevice->Get(),
+         vulkanAppResources.Surface->Get(), &surfaceCapabilities) != VK_SUCCESS)
   {
     SDE_LOG_CRITICAL("Failed To Get Physical Device Surface Capabilities!");
     return false;
@@ -90,7 +83,7 @@ bool VulkanSwapchain::CreateSawpchain(
 
   VkSwapchainCreateInfoKHR swapchainCreateInfo{
       .sType = VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR,
-      .surface = surface->Get(),
+      .surface = vulkanAppResources.Surface->Get(),
       .minImageCount = requestedImageCount,
       .imageFormat =
           static_cast<VkFormat>(VulkanApp::GetSpwanchainImageFormat()),
@@ -103,8 +96,8 @@ bool VulkanSwapchain::CreateSawpchain(
       .presentMode = VK_PRESENT_MODE_FIFO_KHR,
   };
 
-  if(vkCreateSwapchainKHR(logicalDevice->Get(), &swapchainCreateInfo, nullptr,
-                          &m_Swapchain))
+  if(vkCreateSwapchainKHR(vulkanAppResources.LogicalDevice->Get(),
+                          &swapchainCreateInfo, nullptr, &m_Swapchain))
   {
     SDE_LOG_CRITICAL("Failed To Create A VulkanSwapchain!");
     return false;
@@ -112,11 +105,11 @@ bool VulkanSwapchain::CreateSawpchain(
 
   // Creating Images And ImageViews
   uint32_t imagesCount = 0;
-  vkGetSwapchainImagesKHR(logicalDevice->Get(), m_Swapchain, &imagesCount,
-                          nullptr);
+  vkGetSwapchainImagesKHR(vulkanAppResources.LogicalDevice->Get(), m_Swapchain,
+                          &imagesCount, nullptr);
   m_SwapchainImages.resize(imagesCount);
-  vkGetSwapchainImagesKHR(logicalDevice->Get(), m_Swapchain, &imagesCount,
-                          m_SwapchainImages.data());
+  vkGetSwapchainImagesKHR(vulkanAppResources.LogicalDevice->Get(), m_Swapchain,
+                          &imagesCount, m_SwapchainImages.data());
   m_SwapchainImageViews.resize(imagesCount);
 
   for(int i = 0; i < m_SwapchainImages.size(); i++)
@@ -135,7 +128,8 @@ bool VulkanSwapchain::CreateSawpchain(
         },
     };
 
-    if(vkCreateImageView(logicalDevice->Get(), &imgViewCreateInfo, nullptr,
+    if(vkCreateImageView(vulkanAppResources.LogicalDevice->Get(),
+                         &imgViewCreateInfo, nullptr,
                          &m_SwapchainImageViews[i]) != VK_SUCCESS)
     {
       SDE_LOG_CRITICAL("Failed To Create VkImageView For Image Index: {}", i);
@@ -150,8 +144,8 @@ bool VulkanSwapchain::CreateSawpchain(
     VkSemaphoreCreateInfo createInfo{
         .sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO,
     };
-    if(vkCreateSemaphore(logicalDevice->Get(), &createInfo, nullptr,
-                         &m_RenderCompleteSemaphore[i]))
+    if(vkCreateSemaphore(vulkanAppResources.LogicalDevice->Get(), &createInfo,
+                         nullptr, &m_RenderCompleteSemaphore[i]))
     {
       SDE_LOG_CRITICAL("Failed To Create Semaphore At Index: {}", i);
     }
@@ -175,9 +169,9 @@ bool VulkanSwapchain::CreateSawpchain(
       .flags = VMA_ALLOCATION_CREATE_DEDICATED_MEMORY_BIT,
       .usage = VMA_MEMORY_USAGE_AUTO,
   };
-  if(vmaCreateImage(vma->Get(), &depthBufferImageInfo, &allocationInfo,
-                    &m_DepthBufferImage, &m_DepthBufferImageAllocation,
-                    nullptr) != VK_SUCCESS)
+  if(vmaCreateImage(vulkanAppResources.VMA->Get(), &depthBufferImageInfo,
+                    &allocationInfo, &m_DepthBufferImage,
+                    &m_DepthBufferImageAllocation, nullptr) != VK_SUCCESS)
   {
     SDE_LOG_CRITICAL("Failed To Create Depth Buffer Image Through VMA!");
     return false;
@@ -194,13 +188,22 @@ bool VulkanSwapchain::CreateSawpchain(
           .layerCount = 1,
       },
   };
-  if(vkCreateImageView(logicalDevice->Get(), &dbImageViewInfo, nullptr,
-                       &m_DepthBufferImageView))
+  if(vkCreateImageView(vulkanAppResources.LogicalDevice->Get(),
+                       &dbImageViewInfo, nullptr, &m_DepthBufferImageView))
   {
     SDE_LOG_CRITICAL("Failed To Create Image View For Depth Buffer!");
     return false;
   }
 
   return true;
+}
+
+void VulkanSwapchain::Refresh(uint32_t width, uint32_t height,
+                              VulkanAppResources& vulkanAppResources)
+{
+  DestroySwapchain(vulkanAppResources);
+  m_Width = width, m_Height = height;
+  CreateSawpchain(vulkanAppResources);
+  m_Refresh = false;
 }
 } // namespace SodaEngine

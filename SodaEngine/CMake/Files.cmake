@@ -17,6 +17,7 @@ set(SODA_ENGINE_SOURCES
   Source/Logging/Logger.cpp
   
   Source/Renderer/CommandBuffer.cpp
+  Source/Renderer/Renderer.cpp
   Source/Renderer/Shader.cpp
   Source/Renderer/Synchronizer.cpp
 )

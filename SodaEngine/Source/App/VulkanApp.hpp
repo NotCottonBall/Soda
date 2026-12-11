@@ -20,26 +20,32 @@ namespace SodaEngine
 {
 #define TOTAL_NUMBER_OF_VULKAN_PIPELINE_SHADERS 6
 
+struct VulkanAppResources
+{
+  std::unique_ptr<VulkanInstance> Instance = nullptr;
+  std::unique_ptr<VulkanSurface> Surface = nullptr;
+  std::unique_ptr<VulkanPhysicalDevice> PhysicalDevice = nullptr;
+  std::unique_ptr<VulkanQueue> Queue = nullptr;
+  std::unique_ptr<VulkanLogicalDevice> LogicalDevice = nullptr;
+  std::unique_ptr<VulkanSwapchain> Swapchain = nullptr;
+
+  std::unique_ptr<VMA> VMA = nullptr;
+
+  std::vector<std::shared_ptr<Shader>> Shaders{};
+
+  std::shared_ptr<PipelineLayout> PipelineLayout = nullptr;
+  std::unique_ptr<VulkanPipeline> Pipeline = nullptr;
+  std::unique_ptr<Synchronizer> Synchronizer = nullptr;
+  std::unique_ptr<CommandBuffer> CommandBuffer = nullptr;
+};
+
 class VulkanApp
 {
 private:
-  std::unique_ptr<VulkanInstance> m_Instance = nullptr;
-  std::unique_ptr<VulkanSurface> m_Surface = nullptr;
-  std::unique_ptr<VulkanPhysicalDevice> m_PhysicalDevice = nullptr;
-  std::unique_ptr<VulkanQueue> m_Queue = nullptr;
-  std::unique_ptr<VulkanLogicalDevice> m_LogicalDevice = nullptr;
-  std::unique_ptr<VulkanSwapchain> m_Swapchain = nullptr;
-
-  std::unique_ptr<VMA> m_VMA = nullptr;
-
-  std::vector<std::shared_ptr<Shader>> m_Shaders;
   static int m_SwapchainImageFormat;
   static int m_DepthBufferImageFormat;
 
-  std::shared_ptr<PipelineLayout> m_PipelineLayout = nullptr;
-  std::unique_ptr<VulkanPipeline> m_Pipeline = nullptr;
-  std::unique_ptr<Synchronizer> m_Synchronizer = nullptr;
-  std::unique_ptr<CommandBuffer> m_CommandBuffer = nullptr;
+  VulkanAppResources m_VulkanAppResources;
 
 private:
   bool Initialize(const std::unique_ptr<Window>& window);
@@ -59,9 +65,11 @@ public:
   }
 
   // Non Static
-  VulkanLogicalDevice* GetLogicalDevice() const
+  // Vulkan Resources
+  VulkanAppResources& GetResources() { return m_VulkanAppResources; }
+  const VulkanAppResources& GetResources() const
   {
-    return m_LogicalDevice.get();
+    return m_VulkanAppResources;
   }
   const Shader* GetShaderOfType(ShaderType type) const;
 };

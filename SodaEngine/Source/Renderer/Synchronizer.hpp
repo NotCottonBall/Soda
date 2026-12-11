@@ -52,5 +52,7 @@ public:
   {
     return m_FrameSources;
   }
+
+  const VkSemaphore& GetTimelineSemaphoer() { return m_TimelineSemaphore; }
 };
 } // namespace SodaEngine

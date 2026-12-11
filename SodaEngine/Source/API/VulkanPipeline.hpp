@@ -49,5 +49,8 @@ public:
   ~VulkanPipeline();
 
   void Destroy(const VulkanLogicalDevice& logicalDevice);
+
+  // Getters
+  VkPipeline Get() const { return m_Pipeline; }
 };
 } // namespace SodaEngine

@@ -31,151 +31,158 @@ VulkanApp::VulkanApp(const std::unique_ptr<Window>& window)
 
 void VulkanApp::Destroy()
 {
-  vkDeviceWaitIdle(m_LogicalDevice->Get());
+  vkDeviceWaitIdle(m_VulkanAppResources.LogicalDevice->Get());
 
   SDE_LOG_INFO("Destroying VulkanApp Resources...");
 
-  if(m_Synchronizer)
-    m_Synchronizer->Destroy(*m_LogicalDevice);
+  if(m_VulkanAppResources.Synchronizer)
+    m_VulkanAppResources.Synchronizer->Destroy(
+        *m_VulkanAppResources.LogicalDevice);
 
-  if(m_PipelineLayout)
-    m_PipelineLayout->Destroy(*m_LogicalDevice);
-  if(m_Pipeline)
-    m_Pipeline->Destroy(*m_LogicalDevice);
+  if(m_VulkanAppResources.PipelineLayout)
+    m_VulkanAppResources.PipelineLayout->Destroy(
+        *m_VulkanAppResources.LogicalDevice);
+  if(m_VulkanAppResources.Pipeline)
+    m_VulkanAppResources.Pipeline->Destroy(*m_VulkanAppResources.LogicalDevice);
 
-  for(const auto& shader : m_Shaders)
-    shader->Destroy(*m_LogicalDevice);
+  for(const auto& shader : m_VulkanAppResources.Shaders)
+    shader->Destroy(*m_VulkanAppResources.LogicalDevice);
 
-  m_Swapchain->DestroySwapchain(m_PhysicalDevice, m_LogicalDevice, m_Surface,
-                                m_VMA);
+  m_VulkanAppResources.Swapchain->DestroySwapchain(m_VulkanAppResources);
 
-  if(m_VMA)
+  if(m_VulkanAppResources.VMA)
   {
-    m_VMA->Destroy();
-    m_VMA.reset();
+    m_VulkanAppResources.VMA->Destroy();
+    m_VulkanAppResources.VMA.reset();
   }
 
-  if(m_LogicalDevice)
+  if(m_VulkanAppResources.LogicalDevice)
   {
-    m_LogicalDevice->Destroy();
-    m_LogicalDevice.reset();
+    m_VulkanAppResources.LogicalDevice->Destroy();
+    m_VulkanAppResources.LogicalDevice.reset();
   }
 
-  if(m_Surface)
+  if(m_VulkanAppResources.Surface)
   {
-    m_Surface->Destroy();
-    m_Surface.reset();
+    m_VulkanAppResources.Surface->Destroy();
+    m_VulkanAppResources.Surface.reset();
   }
 
-  if(m_Instance)
+  if(m_VulkanAppResources.Instance)
   {
-    m_Instance->Destroy();
-    m_Instance.reset();
+    m_VulkanAppResources.Instance->Destroy();
+    m_VulkanAppResources.Instance.reset();
   }
 
-  m_PhysicalDevice.reset();
+  m_VulkanAppResources.PhysicalDevice.reset();
 }
 
 bool VulkanApp::Initialize(const std::unique_ptr<Window>& window)
 {
-  if(m_Instance = std::make_unique<VulkanInstance>(); !m_Instance)
+  if(m_VulkanAppResources.Instance = std::make_unique<VulkanInstance>();
+     !m_VulkanAppResources.Instance)
   {
     SDE_LOG_CRITICAL("Failed To Create VulkanInstance For Application!");
     return false;
   }
 
-  if(m_Surface =
-         std::make_unique<VulkanSurface>(window->Get(), m_Instance->Get());
-     !m_Surface)
+  if(m_VulkanAppResources.Surface = std::make_unique<VulkanSurface>(
+         window->Get(), m_VulkanAppResources.Instance->Get());
+     !m_VulkanAppResources.Surface)
   {
     SDE_LOG_CRITICAL("Failed To Create VulkanSurface For Application!");
     return false;
   }
 
-  if(m_PhysicalDevice =
-         std::make_unique<VulkanPhysicalDevice>(m_Instance, m_Surface);
-     !m_PhysicalDevice)
+  if(m_VulkanAppResources.PhysicalDevice =
+         std::make_unique<VulkanPhysicalDevice>(m_VulkanAppResources.Instance,
+                                                m_VulkanAppResources.Surface);
+     !m_VulkanAppResources.PhysicalDevice)
   {
     SDE_LOG_CRITICAL("Failed To Initialize VulkanPhysicalDevice!");
     return false;
   }
 
-  if(m_Queue = std::make_unique<VulkanQueue>(m_PhysicalDevice, m_Surface);
-     !m_Queue)
+  if(m_VulkanAppResources.Queue = std::make_unique<VulkanQueue>(
+         m_VulkanAppResources.PhysicalDevice, m_VulkanAppResources.Surface);
+     !m_VulkanAppResources.Queue)
   {
     SDE_LOG_CRITICAL("Failed To Create VulkanQueue!");
     return false;
   }
 
-  if(m_LogicalDevice =
-         std::make_unique<VulkanLogicalDevice>(m_PhysicalDevice, m_Queue);
-     !m_LogicalDevice)
+  if(m_VulkanAppResources.LogicalDevice = std::make_unique<VulkanLogicalDevice>(
+         m_VulkanAppResources.PhysicalDevice, m_VulkanAppResources.Queue);
+     !m_VulkanAppResources.LogicalDevice)
   {
     SDE_LOG_CRITICAL("Failed To Create VulkanLogicalDevice!");
     return false;
   }
 
-  if(m_VMA =
-         std::make_unique<VMA>(m_Instance, m_PhysicalDevice, m_LogicalDevice);
-     !m_VMA)
+  if(m_VulkanAppResources.VMA = std::make_unique<VMA>(
+         m_VulkanAppResources.Instance, m_VulkanAppResources.PhysicalDevice,
+         m_VulkanAppResources.LogicalDevice);
+     !m_VulkanAppResources.VMA)
   {
     SDE_LOG_CRITICAL("Failed To Create VMA!");
     return false;
   }
 
-  if(m_Swapchain = std::make_unique<VulkanSwapchain>(
+  if(m_VulkanAppResources.Swapchain = std::make_unique<VulkanSwapchain>(
          static_cast<uint32_t>(window->GetWidth()),
-         static_cast<uint32_t>(window->GetHeight()), m_PhysicalDevice,
-         m_LogicalDevice, m_Surface, m_VMA);
-     !m_Swapchain)
+         static_cast<uint32_t>(window->GetHeight()), m_VulkanAppResources);
+     !m_VulkanAppResources.Swapchain)
   {
     SDE_LOG_CRITICAL("Failed To Create VulkanSwapchain!");
     return false;
   }
 
   // Creating Shaders
-  m_Shaders.push_back(
-      std::make_shared<Shader>(*m_LogicalDevice, ShaderType::Vertex,
-                               "Assets/Shaders/Default.vert.glsl"));
+  m_VulkanAppResources.Shaders.push_back(std::make_shared<Shader>(
+      *m_VulkanAppResources.LogicalDevice, ShaderType::Vertex,
+      "Assets/Shaders/Default.vert.glsl"));
   SDE_ASSERT_CRITICAL(GetShaderOfType(ShaderType::Vertex),
                       "Failed To Create Shader At Path: {}",
                       "Assets/Shaders/Default.vert.glsl");
 
-  m_Shaders.push_back(
-      std::make_shared<Shader>(*m_LogicalDevice, ShaderType::Fragment,
-                               "Assets/Shaders/Default.frag.glsl"));
+  m_VulkanAppResources.Shaders.push_back(std::make_shared<Shader>(
+      *m_VulkanAppResources.LogicalDevice, ShaderType::Fragment,
+      "Assets/Shaders/Default.frag.glsl"));
   SDE_ASSERT_CRITICAL(GetShaderOfType(ShaderType::Fragment),
                       "Failed To Create Shader At Path: {}",
                       "Assets/Shaders/Default.frag.glsl");
 
   // Creating Pipeline
-  if(m_PipelineLayout =
-         std::make_shared<PipelineLayout>(*m_LogicalDevice, 0, 0);
-     m_PipelineLayout == nullptr)
+  if(m_VulkanAppResources.PipelineLayout = std::make_shared<PipelineLayout>(
+         *m_VulkanAppResources.LogicalDevice, 0, 0);
+     m_VulkanAppResources.PipelineLayout == nullptr)
   {
     SDE_LOG_CRITICAL("Failed To Create Pipeline Layout For VulkanPipeline!");
     return false;
   }
-  if(m_Pipeline = std::make_unique<VulkanPipeline>(*m_LogicalDevice, m_Shaders,
-                                                   m_PipelineLayout);
-     m_Pipeline == nullptr)
+  if(m_VulkanAppResources.Pipeline = std::make_unique<VulkanPipeline>(
+         *m_VulkanAppResources.LogicalDevice, m_VulkanAppResources.Shaders,
+         m_VulkanAppResources.PipelineLayout);
+     m_VulkanAppResources.Pipeline == nullptr)
   {
     SDE_LOG_CRITICAL("Failed To Create VulkanPipeline!");
     return false;
   }
 
   // Synchronizers(Semaphores) And Command Buffers
-  if(m_Synchronizer = std::make_unique<Synchronizer>(*m_LogicalDevice);
-     m_Synchronizer == nullptr)
+  if(m_VulkanAppResources.Synchronizer =
+         std::make_unique<Synchronizer>(*m_VulkanAppResources.LogicalDevice);
+     m_VulkanAppResources.Synchronizer == nullptr)
   {
 
     SDE_LOG_CRITICAL("Failed To Create Synchronizer!");
     return false;
   }
 
-  if(m_CommandBuffer = std::make_unique<CommandBuffer>(
-         *m_LogicalDevice, *m_Queue, m_Synchronizer->GetFrameResources());
-     m_CommandBuffer == nullptr)
+  if(m_VulkanAppResources.CommandBuffer = std::make_unique<CommandBuffer>(
+         *m_VulkanAppResources.LogicalDevice, *m_VulkanAppResources.Queue,
+         m_VulkanAppResources.Synchronizer->GetFrameResources());
+     m_VulkanAppResources.CommandBuffer == nullptr)
   {
     SDE_LOG_CRITICAL("Failed To Create CommandBuffer!");
     return false;
@@ -187,13 +194,13 @@ bool VulkanApp::Initialize(const std::unique_ptr<Window>& window)
 // Getters
 const Shader* VulkanApp::GetShaderOfType(ShaderType type) const
 {
-  if(m_Shaders.empty())
+  if(m_VulkanAppResources.Shaders.empty())
   {
     SDE_LOG_ERROR("No Shaders Are Found Created Inside This Application.");
     return nullptr;
   }
 
-  for(const auto& s : m_Shaders)
+  for(const auto& s : m_VulkanAppResources.Shaders)
   {
     if(s->GetType() == type)
       return s.get();

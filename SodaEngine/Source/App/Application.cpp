@@ -8,6 +8,7 @@
 #include "App/VulkanApp.hpp"
 #include "Logging/EngineLogger.hpp"
 #include "Logging/SDEAssert.hpp"
+#include "Renderer/Renderer.hpp"
 
 #include <SodaEngine/Application.hpp>
 #include <SodaEngine/Logger.hpp>
@@ -26,10 +27,12 @@ Application::Application()
 
   m_Window = nullptr;
   m_VulkanApp = nullptr;
+  m_Renderer = nullptr;
 };
 Application::~Application() {};
 
-bool Application::Initialize(std::string appName)
+bool Application::Initialize(std::string appName, uint32_t width,
+                             uint32_t height)
 {
   m_Running = true;
 
@@ -40,7 +43,7 @@ bool Application::Initialize(std::string appName)
   SDE_LOG_INFO("Initializing Application...");
 
   // Init Window
-  if(m_Window = std::make_unique<Window>(1240, 720, appName); !m_Window)
+  if(m_Window = std::make_unique<Window>(width, height, appName); !m_Window)
   {
     SDE_ASSERT_CRITICAL(false, "Failed To Create Window For Soda!");
     return false;
@@ -50,6 +53,12 @@ bool Application::Initialize(std::string appName)
   if(m_VulkanApp = std::make_unique<VulkanApp>(m_Window); !m_VulkanApp)
   {
     SDE_ASSERT_CRITICAL(false, "Failed To Initialize VulkanApp!");
+    return false;
+  }
+
+  if(m_Renderer = std::make_unique<Renderer>(m_VulkanApp); !m_Renderer)
+  {
+    SDE_ASSERT_CRITICAL(false, "Failed To Initialize Renderer!");
     return false;
   }
 
@@ -73,6 +82,8 @@ void Application::Run()
         break;
       }
     }
+
+    m_Renderer->DrawFrame();
   }
 }
 

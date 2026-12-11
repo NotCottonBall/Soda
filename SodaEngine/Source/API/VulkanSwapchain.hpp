@@ -1,13 +1,7 @@
 #pragma once
 
 #include <cstdint>
-#include <memory>
 #include <vector>
-
-#include "API/VMA.hpp"
-#include "API/VulkanLogicalDevice.hpp"
-#include "API/VulkanPhysicalDevice.hpp"
-#include "API/VulkanSurface.hpp"
 
 struct VkSwapchainKHR_T;
 typedef VkSwapchainKHR_T* VkSwapchainKHR;
@@ -17,15 +11,19 @@ struct VkImageView_T;
 typedef VkImageView_T* VkImageView;
 struct VkSemaphore_T;
 typedef VkSemaphore_T* VkSemaphore;
-
 struct VmaAllocation_T;
 typedef VmaAllocation_T* VmaAllocation;
 
 namespace SodaEngine
 {
+// SodaEngine Forward Declares
+struct VulkanAppResources;
+
 class VulkanSwapchain
 {
 private:
+  bool m_Refresh;
+
   uint32_t m_Width;
   uint32_t m_Height;
 
@@ -39,27 +37,50 @@ private:
   VmaAllocation m_DepthBufferImageAllocation = nullptr;
 
 private:
-  bool CreateSawpchain(
-      const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
-      const std::unique_ptr<VulkanLogicalDevice>& logicalDevice,
-      const std::unique_ptr<VulkanSurface>& surface,
-      const std::unique_ptr<VMA>& vma);
+  bool CreateSawpchain(VulkanAppResources& vulkanAppResources);
 
 public:
   VulkanSwapchain(uint32_t width, uint32_t height,
-                  const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
-                  const std::unique_ptr<VulkanLogicalDevice>& logicalDevice,
-                  const std::unique_ptr<VulkanSurface>& surface,
-                  const std::unique_ptr<VMA>& vma);
+                  VulkanAppResources& vulkanAppResources);
   ~VulkanSwapchain();
 
-  void DestroySwapchain(
-      const std::unique_ptr<VulkanPhysicalDevice>& phyDevice,
-      const std::unique_ptr<VulkanLogicalDevice>& logicalDevice,
-      const std::unique_ptr<VulkanSurface>& surface,
-      const std::unique_ptr<VMA>& vma);
+  void Refresh(uint32_t width, uint32_t height,
+               VulkanAppResources& vulkanAppResources);
+
+  void DestroySwapchain(VulkanAppResources& vulkanAppResources);
 
   // Getters
-  VkSwapchainKHR Get() const { return m_Swapchain; }
+  const bool DoesRequiresRefresh() const { return m_Refresh; }
+
+  const uint32_t GetWidth() const { return m_Width; }
+  const uint32_t GetHeight() const { return m_Height; }
+
+  VkSwapchainKHR Get() { return m_Swapchain; }
+  const VkSwapchainKHR& GetHandle() const { return m_Swapchain; }
+
+  std::vector<VkImage>& GetSwapchainImage() { return m_SwapchainImages; }
+  const std::vector<VkImage>& GetSwapchainImage() const
+  {
+    return m_SwapchainImages;
+  }
+  std::vector<VkImageView>& GetSwapchainImageViews()
+  {
+    return m_SwapchainImageViews;
+  }
+  const std::vector<VkImageView>& GetSwapchainImageViews() const
+  {
+    return m_SwapchainImageViews;
+  }
+
+  std::vector<VkSemaphore>& GetRenderCompleteSemaphores()
+  {
+    return m_RenderCompleteSemaphore;
+  }
+
+  VkImage GetDepthBufferImage() const { return m_DepthBufferImage; }
+  VkImageView GetDepthBufferImageView() const { return m_DepthBufferImageView; }
+
+  // Setters
+  inline void RefreshNextFrame() { m_Refresh = true; }
 };
 } // namespace SodaEngine
