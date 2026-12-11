@@ -47,5 +47,10 @@ public:
   {
     return m_FrameSources;
   }
+  const std::array<FrameResources, SynchronizerSettings::MaxFramesInFlight>&
+  GetFrameResources() const
+  {
+    return m_FrameSources;
+  }
 };
 } // namespace SodaEngine

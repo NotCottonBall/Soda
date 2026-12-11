@@ -18,7 +18,7 @@ CommandBuffer::CommandBuffer(
 {
   SDE_ASSERT_CRITICAL(Initialize(logicalDevice, queue),
                       "Failed To Create CommandBuffer(s)!");
-  SDE_LOG_INFO("Successfully Created CommandBuffer(s)");
+  SDE_LOG_INFO("Successfully Created CommandBuffer(s)!");
 }
 
 bool CommandBuffer::Initialize(const VulkanLogicalDevice& logicalDevice,

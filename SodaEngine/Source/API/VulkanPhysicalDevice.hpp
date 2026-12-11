@@ -25,6 +25,6 @@ public:
   ~VulkanPhysicalDevice();
 
   // Getters
-  VkPhysicalDevice Get() { return m_PhysicalDevice; }
+  VkPhysicalDevice Get() const { return m_PhysicalDevice; }
 };
 } // namespace SodaEngine

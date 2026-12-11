@@ -60,6 +60,6 @@ public:
       const std::unique_ptr<VMA>& vma);
 
   // Getters
-  VkSwapchainKHR Get() { return m_Swapchain; }
+  VkSwapchainKHR Get() const { return m_Swapchain; }
 };
 } // namespace SodaEngine

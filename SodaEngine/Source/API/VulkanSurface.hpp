@@ -28,6 +28,6 @@ public:
 
   void Destroy();
 
-  VkSurfaceKHR Get() { return m_Surface; }
+  VkSurfaceKHR Get() const { return m_Surface; }
 };
 } // namespace SodaEngine

@@ -59,7 +59,10 @@ public:
   }
 
   // Non Static
-  VulkanLogicalDevice* GetLogicalDevice() { return m_LogicalDevice.get(); }
-  const Shader* GetShaderOfType(ShaderType type);
+  VulkanLogicalDevice* GetLogicalDevice() const
+  {
+    return m_LogicalDevice.get();
+  }
+  const Shader* GetShaderOfType(ShaderType type) const;
 };
 } // namespace SodaEngine

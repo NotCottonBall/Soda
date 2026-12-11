@@ -25,6 +25,6 @@ public:
 
   void Destroy();
 
-  VkInstance Get() { return m_Instance; }
+  VkInstance Get() const { return m_Instance; }
 };
 } // namespace SodaEngine

@@ -29,6 +29,6 @@ public:
 
   void Destroy();
 
-  VmaAllocator Get() { return m_VmaAllocator; }
+  VmaAllocator Get() const { return m_VmaAllocator; }
 };
 } // namespace SodaEngine

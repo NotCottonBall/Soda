@@ -24,8 +24,8 @@ public:
   void Rename(std::string name);
 
   // Getters
-  SDL_Window* Get() { return m_Window; }
-  float GetWidth() { return m_Width; }
-  float GetHeight() { return m_Height; }
+  SDL_Window* Get() const { return m_Window; }
+  float GetWidth() const { return m_Width; }
+  float GetHeight() const { return m_Height; }
 };
 } // namespace SodaEngine

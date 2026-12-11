@@ -185,7 +185,7 @@ bool VulkanApp::Initialize(const std::unique_ptr<Window>& window)
 }
 
 // Getters
-const Shader* VulkanApp::GetShaderOfType(ShaderType type)
+const Shader* VulkanApp::GetShaderOfType(ShaderType type) const
 {
   if(m_Shaders.empty())
   {
