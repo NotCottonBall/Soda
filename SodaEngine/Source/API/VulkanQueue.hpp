@@ -6,6 +6,7 @@
 
 #include "API/VulkanPhysicalDevice.hpp"
 #include "API/VulkanSurface.hpp"
+#include "Logging/SDEAssert.hpp"
 
 struct VkDeviceQueueCreateInfo;
 struct VkQueue_T;
@@ -23,6 +24,17 @@ struct QueueInfo
   uint32_t FamilyIndex = UINT32_MAX;
   VkQueue Queue = nullptr;
 };
+
+static const std::string QueueFamilyTypeToString(QueueFamilyType type)
+{
+  switch(type)
+  {
+  case QueueFamilyType::Unknowmn:
+    return "Unknown";
+  case QueueFamilyType::Graphics:
+    return "Graphics";
+  }
+}
 
 class VulkanQueue
 {
@@ -46,9 +58,18 @@ public:
   {
     return m_Queues;
   }
-  QueueInfo& GetQueueOfType(QueueFamilyType type) { return m_Queues.at(type); }
+  QueueInfo& GetQueueOfType(QueueFamilyType type)
+  {
+    SDE_ASSERT_CRITICAL(m_Queues.contains(type),
+                        "Trying To Get Queue Of Type {}. Which Is Not Created!",
+                        QueueFamilyTypeToString(type));
+    return m_Queues.at(type);
+  }
   const QueueInfo& GetQueueOfType(QueueFamilyType type) const
   {
+    SDE_ASSERT_CRITICAL(m_Queues.contains(type),
+                        "Trying To Get Queue Of Type {}. Which Is Not Created!",
+                        QueueFamilyTypeToString(type));
     return m_Queues.at(type);
   }
 };
