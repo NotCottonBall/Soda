@@ -8,6 +8,7 @@
 #include <shaderc/shaderc.hpp>
 #include <shaderc/status.h>
 
+#include "API/VulkanLogicalDevice.hpp"
 #include "App/VulkanApp.hpp"
 #include "Logging/EngineLogger.hpp"
 #include "Logging/SDEAssert.hpp"
@@ -35,31 +36,30 @@ shaderc_shader_kind SodaShaderTypeToShaderc(ShaderType type)
       false, "Failed To Convert Soda ShaderType To shaderc_shader_kind");
 }
 
-Shader::Shader(ShaderType type, const std::string& path)
-    : m_Type(type), m_Filepath(path)
+Shader::Shader(const VulkanLogicalDevice& logicalDevice, ShaderType type,
+               const std::string& path, const std::string& entryPoint)
+    : m_Type(type), m_Filepath(path), m_EntryPoint(entryPoint)
 {
-  SDE_ASSERT_CRITICAL(CreateShader(), "Failed To Create Shader At Path: {}",
-                      m_Filepath);
+  SDE_ASSERT_CRITICAL(CreateShader(logicalDevice),
+                      "Failed To Create Shader At Path: {}", m_Filepath);
   SDE_LOG_INFO("Successfully Created Shader At Path: {}", m_Filepath);
 }
 
 Shader::~Shader()
 {
   SDE_ASSERT(
-      false,
+      !m_ShaderModule,
       "Cannot Destroy Shader At {}. Resources Weren't Destroyed Correctly!",
       m_Filepath);
 }
 
-void Shader::Destroy()
+void Shader::Destroy(const VulkanLogicalDevice& logicalDevice)
 {
-  vkDestroyShaderModule(
-      Application::Get().GetVulkanApp().GetLogicalDevice()->Get(),
-      m_ShaderModule, nullptr);
+  vkDestroyShaderModule(logicalDevice.Get(), m_ShaderModule, nullptr);
   m_ShaderModule = nullptr;
 }
 
-bool Shader::CreateShader()
+bool Shader::CreateShader(const VulkanLogicalDevice& logicalDevice)
 {
   const std::string source = ReadFile();
   if(source.empty())
@@ -98,9 +98,8 @@ bool Shader::CreateShader()
       .pCode = result.begin(),
   };
 
-  if(vkCreateShaderModule(
-         Application::Get().GetVulkanApp().GetLogicalDevice()->Get(),
-         &shaderModuleInfo, nullptr, &m_ShaderModule) != VK_SUCCESS)
+  if(vkCreateShaderModule(logicalDevice.Get(), &shaderModuleInfo, nullptr,
+                          &m_ShaderModule) != VK_SUCCESS)
   {
     SDE_LOG_CRITICAL("Failed To Create A VkShaderModule!");
     return false;

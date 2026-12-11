@@ -78,13 +78,9 @@ void Application::Run()
 
 void Application::Quit()
 {
-  SDE_LOG_INFO("Quiting Application");
-
   m_VulkanApp->Destroy();
 
+  SDE_LOG_INFO("Quiting Application...");
   SDL_Quit();
 }
-
-// Getters
-VulkanApp& Application::GetVulkanApp() { return *m_VulkanApp; }
 } // namespace SodaEngine

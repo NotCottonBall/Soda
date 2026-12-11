@@ -25,6 +25,6 @@ public:
 
   void Destroy();
 
-  VkDevice Get() { return m_Device; }
+  VkDevice Get() const { return m_Device; }
 };
 } // namespace SodaEngine

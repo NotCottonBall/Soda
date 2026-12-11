@@ -46,6 +46,10 @@ public:
   {
     return m_Queues;
   }
-  VkQueue& GetVkQueue(QueueFamilyType type) { return m_Queues.at(type).Queue; }
+  QueueInfo& GetQueueOfType(QueueFamilyType type) { return m_Queues.at(type); }
+  const QueueInfo& GetQueueOfType(QueueFamilyType type) const
+  {
+    return m_Queues.at(type);
+  }
 };
 } // namespace SodaEngine

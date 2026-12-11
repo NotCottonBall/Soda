@@ -1,15 +1,18 @@
 #include <SodaEnginePCH.hpp>
 
 #include <memory>
+
 #include <volk.h>
 #include <vulkan/vulkan_core.h>
 
 #include "API/VulkanLogicalDevice.hpp"
 #include "API/VulkanPhysicalDevice.hpp"
+#include "API/VulkanPipeline.hpp"
 #include "API/VulkanQueue.hpp"
 #include "API/VulkanSwapchain.hpp"
 #include "Logging/EngineLogger.hpp"
 #include "Logging/SDEAssert.hpp"
+#include "Renderer/Synchronizer.hpp"
 #include "VulkanApp.hpp"
 
 #include <SodaEngine/Shader.hpp>
@@ -28,14 +31,23 @@ VulkanApp::VulkanApp(const std::unique_ptr<Window>& window)
 
 void VulkanApp::Destroy()
 {
+  vkDeviceWaitIdle(m_LogicalDevice->Get());
+
   SDE_LOG_INFO("Destroying VulkanApp Resources...");
 
-  if(m_Swapchain)
-  {
-    m_Swapchain->DestroySwapchain(m_PhysicalDevice, m_LogicalDevice, m_Surface,
-                                  m_VMA);
-    m_Swapchain.reset();
-  }
+  if(m_Synchronizer)
+    m_Synchronizer->Destroy(*m_LogicalDevice);
+
+  if(m_PipelineLayout)
+    m_PipelineLayout->Destroy(*m_LogicalDevice);
+  if(m_Pipeline)
+    m_Pipeline->Destroy(*m_LogicalDevice);
+
+  for(const auto& shader : m_Shaders)
+    shader->Destroy(*m_LogicalDevice);
+
+  m_Swapchain->DestroySwapchain(m_PhysicalDevice, m_LogicalDevice, m_Surface,
+                                m_VMA);
 
   if(m_VMA)
   {
@@ -122,18 +134,52 @@ bool VulkanApp::Initialize(const std::unique_ptr<Window>& window)
   }
 
   // Creating Shaders
-  // Remove These Comments Only After You Write Shader Code...
-  // m_Shaders.push_back(std::make_unique<Shader>(
-  //     ShaderType::Vertex, "Assets/Shaders/Default.vert.glsl"));
-  // SDE_ASSERT_CRITICAL(GetShaderOfType(ShaderType::Vertex),
-  //                     "Failed To Create Shader At Path: {}",
-  //                     "Assets/Shaders/Default.vert.glsl");
+  m_Shaders.push_back(
+      std::make_shared<Shader>(*m_LogicalDevice, ShaderType::Vertex,
+                               "Assets/Shaders/Default.vert.glsl"));
+  SDE_ASSERT_CRITICAL(GetShaderOfType(ShaderType::Vertex),
+                      "Failed To Create Shader At Path: {}",
+                      "Assets/Shaders/Default.vert.glsl");
 
-  // m_Shaders.push_back(std::make_unique<Shader>(
-  //     ShaderType::Fragment, "Assets/Shaders/Default.frag.glsl"));
-  // SDE_ASSERT_CRITICAL(GetShaderOfType(ShaderType::Fragment),
-  //                     "Failed To Create Shader At Path: {}",
-  //                     "Assets/Shaders/Default.frag.glsl");
+  m_Shaders.push_back(
+      std::make_shared<Shader>(*m_LogicalDevice, ShaderType::Fragment,
+                               "Assets/Shaders/Default.frag.glsl"));
+  SDE_ASSERT_CRITICAL(GetShaderOfType(ShaderType::Fragment),
+                      "Failed To Create Shader At Path: {}",
+                      "Assets/Shaders/Default.frag.glsl");
+
+  // Creating Pipeline
+  if(m_PipelineLayout =
+         std::make_shared<PipelineLayout>(*m_LogicalDevice, 0, 0);
+     m_PipelineLayout == nullptr)
+  {
+    SDE_LOG_CRITICAL("Failed To Create Pipeline Layout For VulkanPipeline!");
+    return false;
+  }
+  if(m_Pipeline = std::make_unique<VulkanPipeline>(*m_LogicalDevice, m_Shaders,
+                                                   m_PipelineLayout);
+     m_Pipeline == nullptr)
+  {
+    SDE_LOG_CRITICAL("Failed To Create VulkanPipeline!");
+    return false;
+  }
+
+  // Synchronizers(Semaphores) And Command Buffers
+  if(m_Synchronizer = std::make_unique<Synchronizer>(*m_LogicalDevice);
+     m_Synchronizer == nullptr)
+  {
+
+    SDE_LOG_CRITICAL("Failed To Create Synchronizer!");
+    return false;
+  }
+
+  if(m_CommandBuffer = std::make_unique<CommandBuffer>(
+         *m_LogicalDevice, *m_Queue, m_Synchronizer->GetFrameResources());
+     m_CommandBuffer == nullptr)
+  {
+    SDE_LOG_CRITICAL("Failed To Create CommandBuffer!");
+    return false;
+  }
 
   return true;
 }

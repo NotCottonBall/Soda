@@ -33,8 +33,5 @@ public:
   // Getters
   // static
   inline static Application& Get() { return *m_Application; }
-
-  // not static
-  VulkanApp& GetVulkanApp();
 };
 } // namespace SodaEngine

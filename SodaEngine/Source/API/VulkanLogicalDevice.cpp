@@ -122,7 +122,7 @@ bool VulkanLogicalDevice::CreateDevice(
     SDE_LOG_CRITICAL("Failed To Get A Graphics Queue!");
     return false;
   }
-  vkQueue->GetVkQueue(QueueFamilyType::Graphics) = graphicsQueue;
+  vkQueue->GetQueueOfType(QueueFamilyType::Graphics).Queue = graphicsQueue;
 
   return true;
 }

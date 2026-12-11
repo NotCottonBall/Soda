@@ -6,9 +6,12 @@
 #include "API/VulkanInstance.hpp"
 #include "API/VulkanLogicalDevice.hpp"
 #include "API/VulkanPhysicalDevice.hpp"
+#include "API/VulkanPipeline.hpp"
 #include "API/VulkanQueue.hpp"
 #include "API/VulkanSurface.hpp"
 #include "API/VulkanSwapchain.hpp"
+#include "Renderer/CommandBuffer.hpp"
+#include "Renderer/Synchronizer.hpp"
 
 #include <SodaEngine/Shader.hpp>
 #include <SodaEngine/Window.hpp>
@@ -29,9 +32,14 @@ private:
 
   std::unique_ptr<VMA> m_VMA = nullptr;
 
-  std::vector<std::unique_ptr<Shader>> m_Shaders;
+  std::vector<std::shared_ptr<Shader>> m_Shaders;
   static int m_SwapchainImageFormat;
   static int m_DepthBufferImageFormat;
+
+  std::shared_ptr<PipelineLayout> m_PipelineLayout = nullptr;
+  std::unique_ptr<VulkanPipeline> m_Pipeline = nullptr;
+  std::unique_ptr<Synchronizer> m_Synchronizer = nullptr;
+  std::unique_ptr<CommandBuffer> m_CommandBuffer = nullptr;
 
 private:
   bool Initialize(const std::unique_ptr<Window>& window);
@@ -44,8 +52,11 @@ public:
 
   // Getters
   // Static
-  static int GetSpwanchainImageFormat() { return m_SwapchainImageFormat; }
-  static int GetDepthBufferImageFormat() { return m_DepthBufferImageFormat; }
+  static const int GetSpwanchainImageFormat() { return m_SwapchainImageFormat; }
+  static const int GetDepthBufferImageFormat()
+  {
+    return m_DepthBufferImageFormat;
+  }
 
   // Non Static
   VulkanLogicalDevice* GetLogicalDevice() { return m_LogicalDevice.get(); }
